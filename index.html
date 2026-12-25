@@ -1,0 +1,1427 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Todo Final - Chats y Galería</title>
+<style>
+  body { background:#111b21; font-family:Arial; color:white; padding:15px; margin:0; }
+  h1 { text-align:center; font-size:20px; }
+  .contenedor { display:flex; flex-wrap:wrap; gap:15px; justify-content:center; }
+  .bloque { width:100%; max-width:400px; }
+  .ventana { width:100%; height:75vh; min-height:500px; background:#efeae2; border-radius:18px; overflow:hidden; display:flex; flex-direction:column; border:5px solid #000; color:#111; }
+  .header { background:#075e54; color:white; padding:12px; font-weight:bold; }
+  .header span { font-size:11px; color:#d9fdd3; display:block; }
+  .chat { flex:1; overflow-y:auto; padding:12px; display:flex; flex-direction:column; gap:6px; }
+  .msg { max-width:80%; padding:8px 10px; border-radius:10px; font-size:14px; white-space:pre-wrap; word-wrap:break-word; }
+  .yo { background:#d9fdd3; align-self:flex-end; }
+  .otro { background:white; align-self:flex-start; }
+  .sistema { background:#fdf3c6; align-self:center; font-size:12px; text-align:center; }
+  .fecha { background:white; align-self:center; font-size:12px; padding:4px 10px; border-radius:8px; }
+  .hora { font-size:10px; color:#667781; float:right; margin:8px 0 0 8px; }
+  .autor { font-size:11px; font-weight:bold; color:#53bdeb; display:block; }
+  .galeria { max-width:820px; margin:20px auto; background:#222; border-radius:18px; padding:15px; }
+  .galeria h2 { text-align:center; }
+  .galeria iframe { width:100%; height:600px; border:0; border-radius:10px; background:white; }
+</style>
+</head>
+<body>
+<h1>Mis Chats y Galería</h1>
+<div class="contenedor">
+  <div class="bloque"><h2 style="text-align:center">Chat 1</h2><div class="ventana"><div class="header" id="titulo1">Chat 1<span>en línea</span></div><div class="chat" id="chat1"></div></div></div>
+  <div class="bloque"><h2 style="text-align:center">Chat 2</h2><div class="ventana"><div class="header" id="titulo2">Chat 2<span>en línea</span></div><div class="chat" id="chat2"></div></div></div>
+</div>
+<div class="galeria"><h2>🖼️ Galería de Fotos</h2><iframe src="https://drive.google.com/embeddedfolderview?id=1veeDD2HIUpq2IeC6MUDF4k-vAdWI3faT#grid"></iframe></div>
+<script>
+const textoChatUno = `21/1/2026, 4:32 p. m. - Los mensajes y las llamadas están cifrados de extremo a extremo. Solo las personas en este chat pueden leerlos, escucharlos o compartirlos. Obtén más información.
+21/1/2026, 4:32 p. m. - Yazmin: yo sé lo voy a mandar hacer
+21/1/2026, 4:32 p. m. - Yazmin: y se lo llevó por hay a las 630
+21/1/2026, 4:37 p. m. - Benavides: Bn
+21/1/2026, 4:38 p. m. - Yazmin: con todo o solo cola granulada
+21/1/2026, 4:38 p. m. - Yazmin: o con mero macho también
+21/1/2026, 4:44 p. m. - Benavides: Usted lo va hacer
+21/1/2026, 4:45 p. m. - Benavides: Preparado es q le echa huevo d codorniz
+21/1/2026, 4:45 p. m. - Benavides: Vino sanson
+21/1/2026, 4:45 p. m. - Benavides: Vitalcelebry
+21/1/2026, 4:45 p. m. - Yazmin: por eso se lo mando hacer
+21/1/2026, 4:45 p. m. - Yazmin: porque aquí no tengo todo eso
+21/1/2026, 4:45 p. m. - Yazmin: y para que voy a comprar eso para un solo jugo
+21/1/2026, 4:46 p. m. - Yazmin: porque yo no tomo eso
+21/1/2026, 4:47 p. m. - Benavides: Ps mandelo hacer
+21/1/2026, 4:47 p. m. - Benavides: Donde mejor lo hagan
+21/1/2026, 4:53 p. m. - Yazmin: bn
+21/1/2026, 4:53 p. m. - Yazmin: algo más
+21/1/2026, 5:00 p. m. - Benavides: Como así
+21/1/2026, 5:01 p. m. - Yazmin: si va a encargar algo más de comida o solo el jugo
+21/1/2026, 5:19 p. m. - Benavides: Así no más <Se editó este mensaje.>
+21/1/2026, 5:50 p. m. - Yazmin: bn
+21/1/2026, 6:37 p. m. - Yazmin: ya te voy a dejar el jugo haya
+21/1/2026, 6:49 p. m. - Benavides: Bn
+21/1/2026, 7:13 p. m. - Yazmin: si quieres compras una leche y le echas
+21/1/2026, 7:13 p. m. - Yazmin: porque quedó bien espeso
+21/1/2026, 7:14 p. m. - Yazmin: y sin dulce
+21/1/2026, 7:16 p. m. - Yazmin: le echaron vino huevos cola granulada Milo ceral mero macho y vitacelebril
+21/1/2026, 7:30 p. m. - Benavides: Milo
+21/1/2026, 7:30 p. m. - Benavides: Ceral
+21/1/2026, 7:43 p. m. - Yazmin: Milo cereal
+21/1/2026, 7:50 p. m. - Benavides: Y x q Milo
+21/1/2026, 7:50 p. m. - Benavides: Como así
+21/1/2026, 7:50 p. m. - Benavides: Mmm
+21/1/2026, 8:10 p. m. - Yazmin: pues yo no sé de eso yo lo pedí borojo preparado
+21/1/2026, 8:11 p. m. - Yazmin: y le echaron todo eso
+21/1/2026, 8:11 p. m. - Yazmin: pero tampoco es mucho solo es una cuchara con las que uno come
+21/1/2026, 8:35 p. m. - Benavides: Mmmm ya
+21/1/2026, 9:27 p. m. - Yazmin: ya se lo tomó
+21/1/2026, 9:53 p. m. - Benavides: 👍🏻
+21/1/2026, 9:57 p. m. - Yazmin: y que es eso
+21/1/2026, 10:37 p. m. - Yazmin: bn siqui que el señor lo bendiga y lo guarde lo lleve y lo traiga con bien y si ya está en la casa que descanse Dios te bendiga cada día le recomiendo el termo
+22/1/2026, 9:22 a. m. - Yazmin: ole bns días quiere carne sudada con arepa   le voy hacer a la mamá también
+22/1/2026, 10:06 a. m. - Benavides: Bn día
+22/1/2026, 10:06 a. m. - Benavides: Estoy laborando
+22/1/2026, 10:11 a. m. - Yazmin: pues la mamá no hizo almuerzo
+22/1/2026, 10:13 a. m. - Yazmin: si quiere se le guarda para el almuerzo o cuando llegue
+22/1/2026, 10:47 a. m. - Benavides: Bn
+22/1/2026, 10:47 a. m. - Benavides: Mmmmm
+22/1/2026, 10:55 a. m. - Yazmin: mmm que
+22/1/2026, 10:55 a. m. - Yazmin: y el bn es mío así que no se copie
+22/1/2026, 12:49 p. m. - Yazmin: una pregunta usted quiere su carne en salsa así como la voy hacer para la mamá y para mí
+22/1/2026, 12:49 p. m. - Yazmin: o quiere asada
+22/1/2026, 12:50 p. m. - Yazmin: es con ensalada cesar
+22/1/2026, 12:50 p. m. - Yazmin: y plátano maduro
+22/1/2026, 12:58 p. m. - Benavides: Como usted quiera
+22/1/2026, 12:58 p. m. - Yazmin: bn
+22/1/2026, 1:59 p. m. - Yazmin: <Multimedia omitido>
+22/1/2026, 3:03 p. m. - Yazmin: dile a la mamá que me reciba
+22/1/2026, 3:03 p. m. - Yazmin: que no me responde
+22/1/2026, 3:03 p. m. - Yazmin: porfa gracias
+22/1/2026, 3:52 p. m. - Yazmin: ahora más tarde le devuelvo el aparato de Amazon muchas gracias por avermelo prestado
+22/1/2026, 3:55 p. m. - Benavides: No lo necesito
+22/1/2026, 3:55 p. m. - Yazmin: pues entonces vendalo
+22/1/2026, 3:56 p. m. - Yazmin: yo tampoco
+22/1/2026, 3:57 p. m. - Yazmin: póngalo a la venta por hay en 100
+22/1/2026, 3:57 p. m. - Yazmin: para que no se pierda la plata del todo
+22/1/2026, 3:58 p. m. - Benavides: Vendalo usted
+22/1/2026, 3:58 p. m. - Yazmin: yo no vendo lo que no es mío
+22/1/2026, 4:03 p. m. - Yazmin: ya usted verá que hace con el si lo guarda lo vende o lo regala eso es de su propiedad yo cumplo con devolverlo en bn estado
+22/1/2026, 4:06 p. m. - Yazmin: tienes medicamentos para el dolor para que me vendas tengo ese dolor otra vez y aquí no hay es nada
+22/1/2026, 4:09 p. m. - Benavides: Pídale los medicamentos q necesita a mi mamá q aquí están
+22/1/2026, 4:09 p. m. - Benavides: Y ella la inyecta
+22/1/2026, 4:09 p. m. - Benavides: Si le interesa
+22/1/2026, 4:10 p. m. - Yazmin: ella no me responde
+22/1/2026, 4:12 p. m. - Benavides: Y q necesita
+22/1/2026, 4:20 p. m. - Yazmin: que ella me responda
+22/1/2026, 4:20 p. m. - Yazmin: aver si ella viene a la casa y me inyecta
+22/1/2026, 4:30 p. m. - Benavides: Bno
+22/1/2026, 4:55 p. m. - Yazmin: usted cuando va hacer el vídeo
+22/1/2026, 4:55 p. m. - Yazmin: para enviar esos trabajos
+22/1/2026, 5:03 p. m. - Benavides: Yo creo q la semana q viene
+22/1/2026, 5:04 p. m. - Benavides: SI DIOS QUIERE
+22/1/2026, 5:04 p. m. - Yazmin: bn porque se aserca el tiempo que se venza
+22/1/2026, 5:15 p. m. - Benavides: Mmmm
+22/1/2026, 5:16 p. m. - Yazmin: <Multimedia omitido>
+22/1/2026, 5:37 p. m. - Benavides: Mmmmm
+22/1/2026, 6:13 p. m. - Yazmin: ese dolor no se me pasa
+22/1/2026, 6:23 p. m. - Benavides: Mmmmm
+22/1/2026, 6:25 p. m. - Yazmin: tienes para canalizar
+22/1/2026, 6:31 p. m. - Benavides: No
+22/1/2026, 6:31 p. m. - Benavides: Eso no
+22/1/2026, 6:31 p. m. - Benavides: Mmmmm
+22/1/2026, 6:31 p. m. - Benavides: Sodio
+22/1/2026, 6:32 p. m. - Yazmin: gracias
+22/1/2026, 6:33 p. m. - Yazmin: voy a esperar que me pasen un poco y salgo a comprar el macro
+22/1/2026, 6:33 p. m. - Yazmin: el problema es el equipo de canalizar
+22/1/2026, 6:33 p. m. - Yazmin: eso no lo venden
+22/1/2026, 6:44 p. m. - Benavides: Dígale a Daniel
+22/1/2026, 7:10 p. m. - Yazmin: no responde
+22/1/2026, 7:16 p. m. - Benavides: A mí tampoco
+22/1/2026, 7:16 p. m. - Benavides: Y ya me van a llamar para una urgencia vital
+22/1/2026, 7:17 p. m. - Yazmin: si comió algo
+22/1/2026, 7:18 p. m. - Benavides: Si estoy relleno
+22/1/2026, 7:18 p. m. - Benavides: GRACIAS
+22/1/2026, 7:18 p. m. - Yazmin: gracias a Dios
+22/1/2026, 7:19 p. m. - Yazmin: mañana el doctor me va hacer un barrido aver
+22/1/2026, 7:19 p. m. - Yazmin: eso me dijo la mamá
+22/1/2026, 7:30 p. m. - Benavides: DIOS QUIERA
+22/1/2026, 7:31 p. m. - Yazmin: si sale para lejos me puedo quedar con la mamá
+22/1/2026, 7:34 p. m. - Benavides: Si quiere
+22/1/2026, 7:34 p. m. - Benavides: Pero todavi no he salido
+22/1/2026, 7:37 p. m. - Yazmin: pues cuando sepa para donde vayas
+22/1/2026, 7:37 p. m. - Yazmin: tengo mucho dolor y no me quiero quedar sola y ella no se queda aquí por el calor
+22/1/2026, 7:40 p. m. - Benavides: Bn
+22/1/2026, 7:40 p. m. - Yazmin: gracias
+22/1/2026, 7:56 p. m. - Yazmin: ya respondió Daniel y Pailas ya no está en el hospital y no tiene los dos q tenía me los dió cuando se canalizo a usted
+22/1/2026, 7:59 p. m. - Benavides: Mmmm
+22/1/2026, 8:00 p. m. - Benavides: Yo miro haber q pasa
+22/1/2026, 8:00 p. m. - Yazmin: no entendí
+22/1/2026, 9:58 p. m. - Yazmin: ya viajo para ir a la mamá me ponga un tramadol
+22/1/2026, 10:07 p. m. - Benavides: Ya voy a salir y creo q voy para dorada
+22/1/2026, 10:08 p. m. - Yazmin: dios te bendiga
+22/1/2026, 10:09 p. m. - Yazmin: bn yo me quedo aquí en la casa
+22/1/2026, 10:37 p. m. - Yazmin: tienes una jeringa de 1 cc
+22/1/2026, 10:38 p. m. - Benavides: No creo
+22/1/2026, 10:39 p. m. - Yazmin: estamos Pailas
+22/1/2026, 10:39 p. m. - Yazmin: la mamá tampoco tiene
+22/1/2026, 11:10 p. m. - Yazmin: gracias por los medicamentos ya me inyectó la mamá con una jeringa de 10 pero tengo esa parte hay muy inflamada y con mucho dolor
+22/1/2026, 11:22 p. m. - Benavides: Mmmmm
+22/1/2026, 11:39 p. m. - Yazmin: para donde viajo
+22/1/2026, 11:41 p. m. - Yazmin: <Multimedia omitido>
+23/1/2026, 11:32 a. m. - Yazmin: <Multimedia omitido>
+23/1/2026, 12:11 p. m. - Yazmin: q se le pide para que la mamá no llegue hacer porque por mi culpa la trasnoche
+23/1/2026, 12:14 p. m. - Benavides: Mmmm
+23/1/2026, 12:14 p. m. - Benavides: Ahora no
+23/1/2026, 12:15 p. m. - Benavides: Ps no tengo hambre
+23/1/2026, 12:15 p. m. - Benavides: Gracias
+23/1/2026, 12:37 p. m. - Yazmin: bn avisa cuando quieras comer para que la mamá no llegue hacer nada
+23/1/2026, 6:18 p. m. - Benavides: Y comer q
+23/1/2026, 6:19 p. m. - Yazmin: quiere  carne
+23/1/2026, 6:19 p. m. - Yazmin: dime porque estoy en una cesárea
+23/1/2026, 6:20 p. m. - Benavides: Deja así
+23/1/2026, 6:20 p. m. - Yazmin: no
+23/1/2026, 6:20 p. m. - Benavides: Si algo mañana
+23/1/2026, 6:20 p. m. - Benavides: O más tarde
+23/1/2026, 6:20 p. m. - Benavides: Ahora no tengo hambre
+23/1/2026, 6:20 p. m. - Benavides: Gracias
+23/1/2026, 6:20 p. m. - Yazmin: le voy hacer pedido en las delicias
+23/1/2026, 6:20 p. m. - Benavides: Estoy viajando
+23/1/2026, 6:20 p. m. - Benavides: No estoy en pto
+23/1/2026, 6:20 p. m. - Yazmin: coma que no a comida nada y le da la gastritis
+23/1/2026, 6:21 p. m. - Yazmin: pues cierran a las 12
+23/1/2026, 6:21 p. m. - Benavides: Ahora miro q como
+23/1/2026, 6:21 p. m. - Benavides: Ahora no tengo hambre en el momento
+23/1/2026, 6:21 p. m. - Yazmin: pues cuando llegue
+23/1/2026, 6:21 p. m. - Benavides: Yo le escribo
+23/1/2026, 6:21 p. m. - Benavides: Si me da hambre
+23/1/2026, 6:21 p. m. - Benavides: GRACIAS
+23/1/2026, 6:22 p. m. - Yazmin: no vaya a dejar de comer
+23/1/2026, 6:22 p. m. - Yazmin: sin embargo le voy a dejar un jugo por si algo
+23/1/2026, 6:22 p. m. - Benavides: No más bn mañana si algo
+23/1/2026, 6:22 p. m. - Benavides: O más tarde
+23/1/2026, 6:36 p. m. - Yazmin: bn
+23/1/2026, 6:36 p. m. - Yazmin: no sé quede sin comer
+23/1/2026, 6:38 p. m. - Benavides: Bn
+23/1/2026, 8:26 p. m. - Yazmin: ya le pido comida
+23/1/2026, 8:27 p. m. - Benavides: No todavía no
+23/1/2026, 8:27 p. m. - Yazmin: la mamá está enferma
+23/1/2026, 8:27 p. m. - Yazmin: tiene malestar
+23/1/2026, 8:28 p. m. - Benavides: Y eso
+23/1/2026, 8:29 p. m. - Yazmin: parece que es gripa
+23/1/2026, 8:29 p. m. - Yazmin: eso me dijo
+23/1/2026, 8:30 p. m. - Benavides: Huy cómo así serio
+23/1/2026, 8:31 p. m. - Yazmin: si eso me dijo
+23/1/2026, 8:32 p. m. - Benavides: Mmmmm
+23/1/2026, 8:39 p. m. - Yazmin: le pregunté si le compraba algo para el malestar pero no me a dicho nada
+23/1/2026, 8:51 p. m. - Benavides: Pero q tiene
+23/1/2026, 8:53 p. m. - Yazmin: no lo sé solo me dijo que tenía malestar
+23/1/2026, 8:54 p. m. - Yazmin: que parecia que fuera gripa
+23/1/2026, 8:54 p. m. - Yazmin: pero no me a respondido
+23/1/2026, 9:00 p. m. - Benavides: Mmmmm
+23/1/2026, 9:00 p. m. - Benavides: Ya ahorita q llegue miro
+23/1/2026, 9:00 p. m. - Benavides: Mmmm
+23/1/2026, 9:00 p. m. - Yazmin: bn me avisas si ella necesita algo porfa
+23/1/2026, 9:20 p. m. - Benavides: Bn
+23/1/2026, 9:43 p. m. - Yazmin: ya le pido comida
+23/1/2026, 9:54 p. m. - Yazmin: ??
+23/1/2026, 9:59 p. m. - Benavides: No más bn mañana
+23/1/2026, 9:59 p. m. - Benavides: SI DIOS QUIERE
+23/1/2026, 9:59 p. m. - Benavides: No he llegado
+23/1/2026, 10:09 p. m. - Yazmin: bn
+23/1/2026, 10:09 p. m. - Yazmin: mañana voy hacer el almuerzo
+23/1/2026, 10:17 p. m. - Benavides: A bno
+`;
+const textoChatDos = `5/4/2026, 8:03 p. m. - Los mensajes y las llamadas están cifrados de extremo a extremo. Solo las personas en este chat pueden leerlos, escucharlos o compartirlos. *Más información*
+5/4/2026, 8:02 p. m. - Benavides: Mmmm
+5/4/2026, 8:02 p. m. - Benavides: A como así
+5/4/2026, 8:02 p. m. - Benavides: Y q hicieron
+6/4/2026, 8:47 a. m. - Yazmin: res cerdo y pechuga asada y una torta de frutos rojos hay está su carne guardada para asar y ellos anoche dejaron al bebé y salieron a la avenida
+6/4/2026, 8:52 a. m. - Benavides: Ves como me hablas
+6/4/2026, 8:53 a. m. - Benavides: No me traigas nd reina
+6/4/2026, 8:59 a. m. - Yazmin: cómo le hablo mor
+6/4/2026, 11:22 a. m. - Yazmin: vas a comer emsaladas de aguacate mor <Se editó este mensaje.>
+6/4/2026, 11:28 a. m. - Benavides: No
+6/4/2026, 3:20 p. m. - Yazmin: me haces un favor me regalas el número de su placa de la moto
+6/4/2026, 3:20 p. m. - Yazmin: yo miro cuando se le vence el seguro
+6/4/2026, 3:20 p. m. - Yazmin: o si ya venció
+6/4/2026, 4:21 p. m. - Yazmin: <Multimedia omitido>
+6/4/2026, 4:29 p. m. - Benavides: Mmmm
+6/4/2026, 4:29 p. m. - Benavides: Falta ma tecno mecánica
+6/4/2026, 4:31 p. m. - Benavides: Estaba más rico
+6/4/2026, 4:31 p. m. - Benavides: Me voy a relajar más bn a la f
+6/4/2026, 4:50 p. m. - Yazmin: le dije q si se la preparaba y que me dijo que no
+6/4/2026, 4:51 p. m. - Yazmin: hay está en la nevera aliñada
+6/4/2026, 4:51 p. m. - Yazmin: se la organizo para la comida
+6/4/2026, 4:51 p. m. - Yazmin: para que coma temprano
+6/4/2026, 4:51 p. m. - Benavides: Ahora q salga del gym
+6/4/2026, 4:51 p. m. - Benavides: Me estoy relajado
+6/4/2026, 4:52 p. m. - Yazmin: bn
+6/4/2026, 5:51 p. m. - Benavides: Mmmmm
+6/4/2026, 5:53 p. m. - Yazmin: que
+6/4/2026, 6:31 p. m. - Benavides: Q haces
+6/4/2026, 6:31 p. m. - Benavides: Me va hacer un favor
+6/4/2026, 6:31 p. m. - Benavides: Me va hacer el jugo d borojo
+6/4/2026, 6:34 p. m. - Yazmin: bn
+6/4/2026, 6:35 p. m. - Benavides: Bno gracias
+6/4/2026, 6:35 p. m. - Benavides: Sólo con leche d cabra
+6/4/2026, 6:35 p. m. - Yazmin: y la carne
+6/4/2026, 6:35 p. m. - Benavides: No vaya a traer d la otra
+6/4/2026, 6:35 p. m. - Benavides: Para el desayuno
+6/4/2026, 6:35 p. m. - Benavides: Si
+6/4/2026, 6:35 p. m. - Yazmin: bn si dios quiere
+6/4/2026, 6:35 p. m. - Benavides: Estoy embuchado
+6/4/2026, 6:35 p. m. - Benavides: Si no q una leche ya se cortó
+6/4/2026, 6:35 p. m. - Benavides: No aguanta la otra
+6/4/2026, 6:35 p. m. - Benavides: SI DIOS QUIERE
+6/4/2026, 6:35 p. m. - Yazmin: entonces le gasto la de cabra
+6/4/2026, 6:36 p. m. - Yazmin: porque siempre se va arta
+6/4/2026, 6:36 p. m. - Benavides: Como así
+6/4/2026, 6:36 p. m. - Benavides: Va comprar el preparado donde lo compra
+6/4/2026, 6:36 p. m. - Benavides: Le echa la leche d cabra y listo
+6/4/2026, 6:39 p. m. - Yazmin: si
+6/4/2026, 6:39 p. m. - Yazmin: pero como siempre es espeso yo sé lo organizo con una bolsa de leche
+6/4/2026, 6:40 p. m. - Yazmin: o compro los ingredientes
+6/4/2026, 6:40 p. m. - Benavides: Por eso en  vez d la bolsa d leche
+6/4/2026, 6:40 p. m. - Benavides: Más bn la leche d cabra
+6/4/2026, 6:40 p. m. - Benavides: No más y ya
+6/4/2026, 6:41 p. m. - Yazmin: bn
+6/4/2026, 6:41 p. m. - Yazmin: ???
+6/4/2026, 6:45 p. m. - Benavides: No amor
+6/4/2026, 6:45 p. m. - Benavides: Sale más caro
+6/4/2026, 6:45 p. m. - Benavides: Ponte pilas
+6/4/2026, 6:48 p. m. - Yazmin: bn ya me estoy alistando
+6/4/2026, 6:48 p. m. - Yazmin: pero le queda para una próxima
+6/4/2026, 6:48 p. m. - Benavides: Mmmmm pero ya estoy disponible
+6/4/2026, 6:52 p. m. - Yazmin: ya mandé a Juan a comprar el jugo mientras yo me organizo
+6/4/2026, 6:54 p. m. - Benavides: Dale
+6/4/2026, 9:11 p. m. - Benavides: Mor pregunta por el niño bb
+6/4/2026, 9:17 p. m. - Benavides: Ole
+6/4/2026, 10:05 p. m. - Yazmin: 
+7/4/2026, 5:56 a. m. - Yazmin: hola mor llegó bien
+7/4/2026, 5:58 a. m. - Benavides: Si mor
+7/4/2026, 5:58 a. m. - Benavides: GRACIAS A DIOS
+7/4/2026, 6:01 a. m. - Benavides: Q me vas a guardar d desayuno
+7/4/2026, 6:01 a. m. - Benavides: Carnita sudada
+7/4/2026, 6:01 a. m. - Benavides: Reina
+7/4/2026, 6:01 a. m. - Benavides: O aza la carne mor mio Hermosa
+7/4/2026, 6:01 a. m. - Benavides: Si bb
+7/4/2026, 6:12 a. m. - Yazmin: bn mor
+7/4/2026, 6:15 a. m. - Benavides: Te amo
+7/4/2026, 6:16 a. m. - Benavides: Tengo ganitas d ti
+7/4/2026, 6:16 a. m. - Benavides: Y tambn me voy a comer la torta bb
+7/4/2026, 6:16 a. m. - Benavides: SI DIOS QUIERE
+7/4/2026, 6:16 a. m. - Yazmin: se la traigo
+7/4/2026, 6:56 a. m. - Benavides: Si mor mio Hermosa
+7/4/2026, 6:59 a. m. - Benavides: Llevo hambre mi reina hermosa
+7/4/2026, 7:03 a. m. - Yazmin: bn mor
+7/4/2026, 7:34 a. m. - Yazmin: dónde vienes mor
+7/4/2026, 7:34 a. m. - Benavides: Amor estoy en dorada
+7/4/2026, 7:34 a. m. - Benavides: Ya casi salgo
+7/4/2026, 7:34 a. m. - Benavides: Ojalá alcanza
+7/4/2026, 7:35 a. m. - Benavides: Quiero cojerte
+7/4/2026, 7:35 a. m. - Yazmin: la mamá que nos daño el ratico que estaba más rico
+7/4/2026, 7:37 a. m. - Benavides: Jajajajaja
+7/4/2026, 7:38 a. m. - Benavides: Cierto
+7/4/2026, 7:38 a. m. - Benavides: Q rico
+7/4/2026, 7:38 a. m. - Benavides: Estaba más bno
+7/4/2026, 7:39 a. m. - Yazmin: mor ese desayuno está quedado como tu
+7/4/2026, 7:40 a. m. - Benavides: Te amo
+7/4/2026, 7:40 a. m. - Benavides: Tengo ganas d ti
+7/4/2026, 7:48 a. m. - Yazmin: yo más mor
+7/4/2026, 8:07 a. m. - Yazmin: <Multimedia omitido>
+7/4/2026, 8:07 a. m. - Benavides: Q rico reina hermosa
+7/4/2026, 8:10 a. m. - Yazmin: <Multimedia omitido>
+7/4/2026, 8:10 a. m. - Benavides: D donde son esas arepitas bb
+7/4/2026, 8:13 a. m. - Yazmin: de la suegra de mi hermano
+7/4/2026, 8:13 a. m. - Yazmin: mor
+7/4/2026, 8:13 a. m. - Benavides: A como así bb hermosa
+7/4/2026, 8:15 a. m. - Yazmin: <Multimedia omitido>
+7/4/2026, 8:17 a. m. - Benavides: Te amo
+7/4/2026, 8:17 a. m. - Benavides: Juiciosa
+7/4/2026, 8:17 a. m. - Benavides: Ya toca por la noche nos desquitamos
+7/4/2026, 8:17 a. m. - Benavides: SI DIOS QUIERE
+7/4/2026, 8:22 a. m. - Yazmin: si mor ya me estoy alistando
+7/4/2026, 8:50 a. m. - Benavides: Te amo
+7/4/2026, 9:30 a. m. - Benavides: Mor
+7/4/2026, 9:31 a. m. - Benavides: Toda la carne es para mí
+7/4/2026, 9:45 a. m. - Benavides: Hola
+7/4/2026, 9:45 a. m. - Benavides: 
+7/4/2026, 9:46 a. m. - Yazmin: si amor
+7/4/2026, 9:46 a. m. - Benavides: La d la pitadora
+7/4/2026, 9:46 a. m. - Benavides: Bno mor
+7/4/2026, 9:46 a. m. - Yazmin: si
+7/4/2026, 9:46 a. m. - Yazmin: mor
+7/4/2026, 9:46 a. m. - Benavides: La pechuga y el cerdo
+7/4/2026, 9:46 a. m. - Benavides: La torrta
+7/4/2026, 9:46 a. m. - Yazmin: la torta está en la nevera
+7/4/2026, 9:46 a. m. - Yazmin: mor y lo otro está congelado como una piedra
+7/4/2026, 9:47 a. m. - Benavides: En cual bb
+7/4/2026, 9:47 a. m. - Benavides: No vi
+7/4/2026, 9:51 a. m. - Yazmin: si mor
+7/4/2026, 9:51 a. m. - Yazmin: en la parte de abajo
+7/4/2026, 9:51 a. m. - Yazmin: en una coquita larga
+7/4/2026, 9:52 a. m. - Benavides: Ya miro
+7/4/2026, 10:27 a. m. - Yazmin: la metoclopramida
+7/4/2026, 10:51 a. m. - Benavides: Como así mor
+7/4/2026, 11:12 a. m. - Yazmin: eso era para farmacia mor
+7/4/2026, 11:12 a. m. - Yazmin: mor la encontraste
+7/4/2026, 11:12 a. m. - Benavides: Si mor estaba muy rica
+7/4/2026, 11:12 a. m. - Benavides: Pero muy dulce
+7/4/2026, 11:12 a. m. - Benavides: Bb
+7/4/2026, 11:12 a. m. - Benavides: Arrecha
+7/4/2026, 11:47 a. m. - Yazmin: si mor
+7/4/2026, 11:47 a. m. - Yazmin: San quería esa
+7/4/2026, 11:48 a. m. - Benavides: Bno mor mio Hermosa
+7/4/2026, 12:26 p. m. - Yazmin: se comió la carne mor
+7/4/2026, 12:26 p. m. - Yazmin: con las arepas
+7/4/2026, 12:32 p. m. - Benavides: <Multimedia omitido>
+7/4/2026, 12:36 p. m. - Yazmin: a BN mor
+7/4/2026, 12:36 p. m. - Yazmin: bien mor gracias a Dios
+7/4/2026, 12:36 p. m. - Yazmin: pero si comió arta carne
+7/4/2026, 12:38 p. m. - Benavides: Si mor mio Hermosa
+7/4/2026, 12:38 p. m. - Benavides: Usted ya desayuno
+7/4/2026, 12:38 p. m. - Benavides: Tiene hambre bb
+7/4/2026, 12:44 p. m. - Benavides: Mor llevo carne d bufalo
+7/4/2026, 12:44 p. m. - Benavides: Para hamburguesa
+7/4/2026, 1:17 p. m. - Yazmin: que rico mor
+7/4/2026, 1:18 p. m. - Yazmin: yo traje un poquito de carne mor
+7/4/2026, 1:18 p. m. - Yazmin: ya me la comi
+7/4/2026, 2:14 p. m. - Benavides: Bno mor
+7/4/2026, 2:14 p. m. - Benavides: Te amo
+7/4/2026, 2:22 p. m. - Yazmin: yo más
+7/4/2026, 2:48 p. m. - Yazmin: ya vienes vida mía
+7/4/2026, 3:11 p. m. - Benavides: Si mor
+7/4/2026, 3:11 p. m. - Benavides: Pero estoy d segundo ya
+7/4/2026, 3:11 p. m. - Benavides: Mor quiero cojerte
+7/4/2026, 3:11 p. m. - Benavides: En la ventana así como anoche más rico bb
+7/4/2026, 3:47 p. m. - Yazmin: que bueno mor
+7/4/2026, 3:55 p. m. - Benavides: Si te gustó
+7/4/2026, 3:55 p. m. - Benavides: Arrecha no más
+7/4/2026, 4:07 p. m. - Yazmin: mira quién habla
+7/4/2026, 4:50 p. m. - Benavides: Mor
+7/4/2026, 4:50 p. m. - Benavides: Hoy pailas
+7/4/2026, 4:50 p. m. - Benavides: Voy para Neiva bb
+7/4/2026, 4:50 p. m. - Benavides: Eso es lejos
+7/4/2026, 4:51 p. m. - Yazmin: lejísimos mor
+7/4/2026, 4:52 p. m. - Benavides: Usted conoce bb
+7/4/2026, 4:52 p. m. - Benavides: Yo no
+7/4/2026, 4:52 p. m. - Yazmin: si mor
+7/4/2026, 4:52 p. m. - Benavides: Ya llegó mañana
+7/4/2026, 4:52 p. m. - Benavides: SI DIOS QUIERE
+7/4/2026, 4:52 p. m. - Benavides: A hido por haya
+7/4/2026, 4:52 p. m. - Benavides: Yo no
+7/4/2026, 4:52 p. m. - Benavides: Primera vez
+7/4/2026, 4:52 p. m. - Yazmin: hay 16 horas de aquí haya
+7/4/2026, 4:52 p. m. - Benavides: Enserio
+7/4/2026, 4:52 p. m. - Benavides: No me diga eso
+7/4/2026, 4:52 p. m. - Benavides: Sólo la hida
+7/4/2026, 4:53 p. m. - Yazmin: mor cuando vivi en Florencia tenía que llegar a neiva
+7/4/2026, 4:53 p. m. - Benavides: Usted vivió en Florencia
+7/4/2026, 4:53 p. m. - Benavides: Y eso reina
+7/4/2026, 4:53 p. m. - Yazmin: mor pues no sé ahora cuántas horas son
+7/4/2026, 4:53 p. m. - Yazmin: si mor
+7/4/2026, 4:53 p. m. - Benavides: Mmmmm
+7/4/2026, 4:53 p. m. - Yazmin: porque eso fue hace rato
+7/4/2026, 4:54 p. m. - Yazmin: en el 2012
+7/4/2026, 4:54 p. m. - Benavides: Mmm q vaina
+7/4/2026, 4:54 p. m. - Benavides: DIOS
+7/4/2026, 4:54 p. m. - Benavides: Y eso es yendo para dónde
+7/4/2026, 4:54 p. m. - Yazmin: ahora todo debe de ser mejor
+7/4/2026, 4:54 p. m. - Yazmin: eso es huila
+7/4/2026, 4:54 p. m. - Yazmin: mor
+7/4/2026, 4:55 p. m. - Benavides: Ni idea
+7/4/2026, 4:55 p. m. - Yazmin: por dónde se van. air
+7/4/2026, 4:55 p. m. - Yazmin: por Bogotá o Ibagué mor
+7/4/2026, 4:55 p. m. - Benavides: Ni idea bb
+7/4/2026, 4:55 p. m. - Benavides: Es primera vez q viajo
+7/4/2026, 4:55 p. m. - Yazmin: si es por Bogotá les va mejor
+7/4/2026, 4:56 p. m. - Yazmin: porque por Ibagué es mucha vuelta
+7/4/2026, 4:56 p. m. - Benavides: Q vaina
+7/4/2026, 4:56 p. m. - Benavides: DIOS
+7/4/2026, 4:56 p. m. - Yazmin: lleva saco por si llegas en la noche mor
+7/4/2026, 4:56 p. m. - Yazmin: y si se marea lleva pastillas hay unas curvas muy malucas
+7/4/2026, 4:56 p. m. - Benavides: Bno mor mio Hermosa
+7/4/2026, 4:56 p. m. - Benavides: Enserio
+7/4/2026, 4:56 p. m. - Benavides: Q pereza
+7/4/2026, 4:57 p. m. - Yazmin: si mor
+7/4/2026, 4:57 p. m. - Yazmin: pero no tan feas que como en Florencia
+7/4/2026, 4:57 p. m. - Benavides: Tú conoces todo eso reina
+7/4/2026, 4:57 p. m. - Yazmin: si mor pero hace muchos años me vine mor
+7/4/2026, 4:58 p. m. - Yazmin: y viví 4 años en Florencia
+7/4/2026, 4:58 p. m. - Yazmin: y siempre tocaba llegar a neiva
+7/4/2026, 4:58 p. m. - Benavides: Eres bastante recorrida mor
+7/4/2026, 4:58 p. m. - Benavides: Arto
+7/4/2026, 4:58 p. m. - Yazmin: pues que culpa si a ese señor le salió trabajo haya
+7/4/2026, 4:58 p. m. - Yazmin: para haya lo trasladaron mor
+7/4/2026, 4:59 p. m. - Benavides: Si mor
+7/4/2026, 4:59 p. m. - Benavides: Mor me.voy alistar
+7/4/2026, 4:59 p. m. - Yazmin: bn mi vida
+7/4/2026, 4:59 p. m. - Benavides: Mor me arma porritos si bb
+7/4/2026, 4:59 p. m. - Benavides: SI DIOS QUIERE
+7/4/2026, 4:59 p. m. - Yazmin: bn mor
+7/4/2026, 4:59 p. m. - Yazmin: pero a lo que salga del gym
+7/4/2026, 4:59 p. m. - Benavides: Si mor dale
+7/4/2026, 4:59 p. m. - Yazmin: porque acuérdate que hoy me voy de una vez con la jefe
+7/4/2026, 4:59 p. m. - Benavides: Yo llego ya mañana
+7/4/2026, 4:59 p. m. - Benavides: SI DIOS LO PERMITE
+7/4/2026, 5:00 p. m. - Yazmin: amen
+7/4/2026, 5:00 p. m. - Yazmin: te amo mucho mi vida
+7/4/2026, 5:00 p. m. - Benavides: Yo tambn reina
+7/4/2026, 5:00 p. m. - Benavides: Nos vemos mañana
+7/4/2026, 5:00 p. m. - Yazmin: se comió la carne mor
+7/4/2026, 5:00 p. m. - Benavides: SI DIOS LO PERMITE
+7/4/2026, 5:00 p. m. - Benavides: Si mor rica
+7/4/2026, 5:00 p. m. - Yazmin: en la noche mor
+7/4/2026, 5:01 p. m. - Yazmin: porque yo mañana tengo completo
+7/4/2026, 5:01 p. m. - Benavides: SI DIOS QUIERE
+7/4/2026, 5:01 p. m. - Benavides: Si no viajo d nuevo
+7/4/2026, 5:01 p. m. - Benavides: Jajajajaja
+7/4/2026, 5:07 p. m. - Yazmin: noooo grosero mor
+7/4/2026, 9:19 p. m. - Yazmin: hola
+7/4/2026, 9:19 p. m. - Yazmin: mor
+7/4/2026, 9:19 p. m. - Yazmin: cómo vas
+7/4/2026, 9:19 p. m. - Yazmin: 
+7/4/2026, 9:25 p. m. - Yazmin: hola
+7/4/2026, 9:25 p. m. - Yazmin: mor
+7/4/2026, 9:25 p. m. - Yazmin: bello
+7/4/2026, 9:25 p. m. - Yazmin: 
+7/4/2026, 9:26 p. m. - Benavides: Mor mio Hermosa
+7/4/2026, 9:26 p. m. - Benavides: Viajando bb mia
+7/4/2026, 9:26 p. m. - Benavides: DIOS TE BENDIGA
+7/4/2026, 9:26 p. m. - Yazmin: cómo te a ido mor
+7/4/2026, 9:26 p. m. - Yazmin: por dónde vas mor
+7/4/2026, 9:26 p. m. - Yazmin: yo voy saliendo del gym
+7/4/2026, 9:26 p. m. - Yazmin: hoy me quedo en la casa mor
+7/4/2026, 9:27 p. m. - Yazmin: porque usted no está mi vida
+7/4/2026, 9:36 p. m. - Benavides: A q bno reina
+7/4/2026, 9:54 p. m. - Benavides: Juiciosa
+7/4/2026, 10:26 p. m. - Yazmin: ya estoy en la casa mor
+7/4/2026, 10:26 p. m. - Yazmin: <Multimedia omitido>
+7/4/2026, 10:27 p. m. - Benavides: Bno mor
+7/4/2026, 10:27 p. m. - Benavides: DIOS TE BENDIGA
+7/4/2026, 10:27 p. m. - Benavides: Juiciosa
+7/4/2026, 10:27 p. m. - Yazmin: yo me portó mal cuando usted está porque usted se me lleva lo que me gusta
+7/4/2026, 10:33 p. m. - Yazmin: mor por dónde se fueron
+7/4/2026, 10:33 p. m. - Benavides: Será
+7/4/2026, 10:33 p. m. - Benavides: Usted es mala
+7/4/2026, 10:33 p. m. - Benavides: No se bb
+7/4/2026, 10:41 p. m. - Yazmin: no yo no  tengo la necesidad de buscar nada Ami me encanta su pipi <Se editó este mensaje.>
+7/4/2026, 10:43 p. m. - Benavides: Será
+7/4/2026, 10:43 p. m. - Benavides: No solo el mío bb
+7/4/2026, 10:43 p. m. - Yazmin: pues para que veas que si me encanta su pipi
+7/4/2026, 10:44 p. m. - Benavides: Y cual más grosera
+7/4/2026, 10:44 p. m. - Benavides: Usted es arrecha
+7/4/2026, 10:44 p. m. - Benavides: Arrechisima
+7/4/2026, 10:44 p. m. - Benavides: Asolapada jajajajaja
+7/4/2026, 10:44 p. m. - Yazmin: grosero con uno
+7/4/2026, 10:44 p. m. - Yazmin: ninguno más
+7/4/2026, 10:45 p. m. - Benavides: 🤔🤔🤔
+7/4/2026, 10:45 p. m. - Yazmin: hay
+7/4/2026, 10:45 p. m. - Yazmin: por mi que me dieras pipi todo el día
+7/4/2026, 10:46 p. m. - Yazmin: usted tiene un pipí muy rico delicioso
+7/4/2026, 10:48 p. m. - Benavides: 🤔🤔
+7/4/2026, 10:48 p. m. - Benavides: Será
+7/4/2026, 10:48 p. m. - Benavides: Usted es bandida
+7/4/2026, 10:48 p. m. - Benavides: Usted le gusta loquiar
+7/4/2026, 10:56 p. m. - Yazmin: que grosero es usted con uno
+7/4/2026, 10:56 p. m. - Yazmin: pero gracias por lo que me toca
+7/4/2026, 10:58 p. m. - Yazmin: <Multimedia omitido>
+7/4/2026, 10:58 p. m. - Yazmin: <Multimedia omitido>
+7/4/2026, 10:59 p. m. - Yazmin: que triste que usted piense eso de uno
+7/4/2026, 11:33 p. m. - Benavides: No se haga la vistima
+7/4/2026, 11:33 p. m. - Benavides: Bb
+7/4/2026, 11:33 p. m. - Benavides: Q usted le gusta todo eso bb
+8/4/2026, 2:30 a. m. - Yazmin: cómo le a ido
+8/4/2026, 2:30 a. m. - Yazmin: ya llegaron
+8/4/2026, 2:31 a. m. - Yazmin: o aún le falta
+8/4/2026, 2:33 a. m. - Benavides: Mor ya vamos d vuelta
+8/4/2026, 2:33 a. m. - Benavides: GRACIAS A DIOS
+8/4/2026, 2:33 a. m. - Benavides: Y tú q haces despierta
+8/4/2026, 2:33 a. m. - Yazmin: gracias a Dios
+8/4/2026, 2:33 a. m. - Yazmin: me levanté al baño
+8/4/2026, 2:36 a. m. - Benavides: A esta Hor
+8/4/2026, 2:36 a. m. - Benavides: Mmmm
+8/4/2026, 2:40 a. m. - Yazmin: si siempre me levanto en la madrugada a orinar
+8/4/2026, 2:41 a. m. - Yazmin: que te termine de ir muy bien dios lo traiga con bien sano y a salvó
+8/4/2026, 3:14 a. m. - Benavides: Mmmm
+8/4/2026, 3:14 a. m. - Benavides: Bno reina hermosa
+8/4/2026, 3:14 a. m. - Benavides: DIOS TE BENDIGA
+8/4/2026, 6:20 a. m. - Yazmin: hola
+8/4/2026, 6:21 a. m. - Yazmin: bns días
+8/4/2026, 6:21 a. m. - Yazmin: cómo vas
+8/4/2026, 6:21 a. m. - Benavides: Hola
+8/4/2026, 6:21 a. m. - Benavides: Bn y tú
+8/4/2026, 6:21 a. m. - Benavides: Como vas
+8/4/2026, 6:21 a. m. - Benavides: Mi desayuno
+8/4/2026, 6:21 a. m. - Benavides: Jajaja
+8/4/2026, 6:22 a. m. - Yazmin: ya voy saliendo
+8/4/2026, 6:22 a. m. - Yazmin: pero no me quiero mojar
+8/4/2026, 7:02 a. m. - Benavides: Mmmmm
+8/4/2026, 7:59 a. m. - Yazmin: si
+8/4/2026, 7:59 a. m. - Yazmin: ya casi llegas
+8/4/2026, 8:06 a. m. - Benavides: Si mor mio Hermosa
+8/4/2026, 8:06 a. m. - Benavides: Q haces
+8/4/2026, 10:23 a. m. - Yazmin: trabajando mor
+8/4/2026, 12:56 p. m. - Yazmin: hola
+8/4/2026, 12:56 p. m. - Yazmin: mor ya llegó
+8/4/2026, 12:58 p. m. - Benavides: Voy para Medellín
+8/4/2026, 1:05 p. m. - Benavides: D nuevo
+8/4/2026, 1:05 p. m. - Benavides: No me dejastes armado nd d porros amor
+8/4/2026, 1:05 p. m. - Benavides: Usted ya no me quiere
+8/4/2026, 1:30 p. m. - Yazmin: y si no me abrieron cuando salí del  gym mor
+8/4/2026, 1:31 p. m. - Yazmin: y el teléfono se me avía apagado
+8/4/2026, 1:31 p. m. - Yazmin: usted sabe que yo siempre trato de hacerle lo que usted me dice
+8/4/2026, 2:22 p. m. - Benavides: Usted no me quiere
+8/4/2026, 2:42 p. m. - Yazmin: mucho mor
+8/4/2026, 2:49 p. m. - Benavides: Q va hacer
+8/4/2026, 2:49 p. m. - Benavides: Ingrata
+8/4/2026, 3:29 p. m. - Yazmin: de que mor
+8/4/2026, 3:29 p. m. - Yazmin: ir al gym
+8/4/2026, 3:29 p. m. - Yazmin: si dios quiere
+8/4/2026, 3:42 p. m. - Benavides: Bno mor mio Hermosa
+8/4/2026, 3:42 p. m. - Benavides: Juiciosa
+8/4/2026, 3:42 p. m. - Benavides: DIOS TE BENDIGA
+8/4/2026, 3:51 p. m. - Yazmin: te tengo desayuno mañana
+8/4/2026, 3:59 p. m. - Benavides: Obvio si mor mio Hermosa
+8/4/2026, 3:59 p. m. - Benavides: Q rico un pescadito mor
+8/4/2026, 4:00 p. m. - Benavides: Bagre sudado
+8/4/2026, 4:00 p. m. - Benavides: Espesito mor
+8/4/2026, 4:00 p. m. - Benavides: Q delicia bb
+8/4/2026, 4:00 p. m. - Benavides: SI DIOS QUIERE
+8/4/2026, 4:18 p. m. - Yazmin: a qué horas está llegando mor
+8/4/2026, 4:18 p. m. - Yazmin: o a qué horas el desayuno
+8/4/2026, 4:18 p. m. - Yazmin: porque quedé de ir con la jefe en la mañana al gym
+8/4/2026, 4:27 p. m. - Benavides: No mor
+8/4/2026, 4:27 p. m. - Benavides: Si quiere ps quedate en tu casa mor
+8/4/2026, 4:27 p. m. - Benavides: Mor temprano
+8/4/2026, 4:27 p. m. - Benavides: No se d cuanto quede mi reina
+8/4/2026, 4:34 p. m. - Yazmin: vas a ir a desayunar. ala casa
+8/4/2026, 4:38 p. m. - Benavides: No amor
+8/4/2026, 4:38 p. m. - Benavides: Lo va hacer en su casa
+8/4/2026, 4:38 p. m. - Benavides: O en la casa d mi mamá
+8/4/2026, 4:58 p. m. - Yazmin: toca haya
+8/4/2026, 5:06 p. m. - Benavides: Bno mor mio Hermosa
+8/4/2026, 5:06 p. m. - Benavides: Entncs me vas a esperar
+8/4/2026, 5:06 p. m. - Benavides: Reinota hermosa
+8/4/2026, 7:37 p. m. - Yazmin: bn mot
+8/4/2026, 8:20 p. m. - Benavides: Si mor en casa
+8/4/2026, 8:20 p. m. - Benavides: Me armas dos porros mor mio Hermosa
+8/4/2026, 8:20 p. m. - Benavides: Si puedes
+8/4/2026, 8:49 p. m. - Yazmin: bn mor
+8/4/2026, 8:57 p. m. - Benavides: Y q me vas a guardar reina
+8/4/2026, 8:58 p. m. - Benavides: Se pone bn bandida
+8/4/2026, 9:42 p. m. - Yazmin: <Multimedia omitido>
+8/4/2026, 9:46 p. m. - Benavides: Con quien entreno
+8/4/2026, 9:46 p. m. - Benavides: Tambn se quita los zapatos
+8/4/2026, 9:56 p. m. - Yazmin: si
+8/4/2026, 9:56 p. m. - Yazmin: <Multimedia omitido>
+8/4/2026, 9:56 p. m. - Yazmin: sola mor
+8/4/2026, 10:07 p. m. - Benavides: Y la jefe bb
+8/4/2026, 10:07 p. m. - Benavides: Q pasó ps
+8/4/2026, 10:08 p. m. - Benavides: No se le olvide los porritos bb
+8/4/2026, 11:14 p. m. - Yazmin: no quiso ir
+8/4/2026, 11:14 p. m. - Yazmin: esa no va a salir con nada
+8/4/2026, 11:32 p. m. - Yazmin: mor ya casi llegas
+8/4/2026, 11:33 p. m. - Yazmin: para yo irme para haya
+8/4/2026, 11:33 p. m. - Yazmin: porque está lloviendo duro desde que salí del gym
+9/4/2026, 12:07 a. m. - Yazmin: 
+9/4/2026, 12:10 a. m. - Yazmin: hola mor
+9/4/2026, 12:10 a. m. - Benavides: No yo me demoró
+9/4/2026, 12:10 a. m. - Benavides: Yo le dije reina q me esperaras
+9/4/2026, 12:10 a. m. - Benavides: En casa
+9/4/2026, 12:10 a. m. - Benavides: Más bn descanse
+9/4/2026, 12:10 a. m. - Benavides: Nos vemos mañana
+9/4/2026, 12:11 a. m. - Benavides: Yo llego ahora armó todo
+9/4/2026, 12:11 a. m. - Benavides: Todo bn
+9/4/2026, 12:19 a. m. - Yazmin: y que culpa si no tengo llaves
+9/4/2026, 12:19 a. m. - Yazmin: y todo está apagado mor
+9/4/2026, 12:21 a. m. - Yazmin: yo fui cuando escampo porque me tocó esperar que escampara en el gym porque estaba lloviendo duro
+9/4/2026, 12:29 a. m. - Benavides: Usted siempre tiene una excusa
+9/4/2026, 12:29 a. m. - Benavides: Ayer lo mismo
+9/4/2026, 12:29 a. m. - Benavides: Deja así
+9/4/2026, 12:29 a. m. - Benavides: Descansa
+9/4/2026, 12:29 a. m. - Benavides: Nos vemos mañana SI DIOS QUIERE
+9/4/2026, 12:36 a. m. - Yazmin: para usted siempre dice que son escusas pero no sé pone en mi lugar que no tengo llaves que y aveces uno es toque y toque y usted aveces ni me escucha pues yo tocó y tocó pero si lo me abren que hago
+9/4/2026, 12:57 a. m. - Yazmin: y quién me iba abrir si aquí en la casa no hay nadie
+9/4/2026, 1:03 a. m. - Benavides: Según usted no hay nadies
+9/4/2026, 1:03 a. m. - Benavides: Toca para q no la escuchen
+9/4/2026, 1:03 a. m. - Benavides: Todo bn
+9/4/2026, 1:06 a. m. - Yazmin: mor no hay nadie
+9/4/2026, 1:06 a. m. - Yazmin: porque están durmiendo dónde liceth
+9/4/2026, 1:06 a. m. - Benavides: Mi mamá mi hermana
+9/4/2026, 1:06 a. m. - Benavides: Mmmmm
+9/4/2026, 1:06 a. m. - Yazmin: si su hermana hace poco me respondió
+9/4/2026, 1:10 a. m. - Benavides: Bn
+9/4/2026, 1:14 a. m. - Yazmin: ya le arme dos
+9/4/2026, 1:31 a. m. - Benavides: Donde está usted
+9/4/2026, 1:46 a. m. - Yazmin: en su casa
+9/4/2026, 1:46 a. m. - Yazmin: su hermana me respondió pues me vine
+9/4/2026, 1:55 a. m. - Benavides: Mmmm
+9/4/2026, 1:55 a. m. - Benavides: Buscándole males al cuerpo reina
+9/4/2026, 11:25 a. m. - Yazmin: solo quería estar con Tigo
+9/4/2026, 11:29 a. m. - Benavides: Mor te amo
+9/4/2026, 11:29 a. m. - Benavides: Ya casi voy
+9/4/2026, 11:29 a. m. - Benavides: Tengo ganas d ti bb
+9/4/2026, 12:06 p. m. - Yazmin: yo más mi vida
+9/4/2026, 12:07 p. m. - Yazmin: mor si puedes me traes algo para la migraña porfis
+9/4/2026, 12:09 p. m. - Benavides: Si mor mio hermosa
+9/4/2026, 12:09 p. m. - Benavides: Te llevo bb
+9/4/2026, 12:16 p. m. - Yazmin: si mi vida
+9/4/2026, 12:16 p. m. - Yazmin: gracias
+9/4/2026, 12:40 p. m. - Benavides: Dale bb hermosa
+9/4/2026, 12:59 p. m. - Benavides: Mor te llevo un advil extra fuerte
+9/4/2026, 1:05 p. m. - Yazmin: bn mor
+9/4/2026, 1:06 p. m. - Yazmin: <Multimedia omitido>
+9/4/2026, 1:09 p. m. - Benavides: 
+9/4/2026, 1:11 p. m. - Yazmin: 
+9/4/2026, 4:08 p. m. - Yazmin: <Multimedia omitido>
+9/4/2026, 7:08 p. m. - Yazmin: 
+9/4/2026, 7:10 p. m. - Benavides: Dime mor
+9/4/2026, 7:10 p. m. - Yazmin: <Multimedia omitido>
+9/4/2026, 7:11 p. m. - Benavides: A como así quién recibio en referencia
+9/4/2026, 7:27 p. m. - Benavides: Mor quien recibió en referencia bb
+9/4/2026, 7:30 p. m. - Yazmin: Sharol
+9/4/2026, 7:30 p. m. - Yazmin: mor
+9/4/2026, 8:39 p. m. - Benavides: Como vas bb
+9/4/2026, 8:39 p. m. - Benavides: Te amo
+9/4/2026, 9:21 p. m. - Benavides: Me imagino q estás ocupadita bb hermosa
+9/4/2026, 9:21 p. m. - Benavides: Voy a dormir te amo
+9/4/2026, 9:21 p. m. - Benavides: DIOS TE BENDIGA
+9/4/2026, 10:14 p. m. - Yazmin: tengo trauma full
+10/4/2026, 5:22 a. m. - Benavides: Mm q pereza mor ya me llamaron
+10/4/2026, 5:24 a. m. - Yazmin: si mor para Girardot
+10/4/2026, 5:24 a. m. - Benavides: Voy para Girardot
+10/4/2026, 5:24 a. m. - Benavides: Eso donde es bb
+10/4/2026, 5:25 a. m. - Yazmin: es al por de Melgar
+10/4/2026, 5:31 a. m. - Benavides: A cuanto bb
+10/4/2026, 5:47 a. m. - Yazmin: <Multimedia omitido>
+10/4/2026, 5:47 a. m. - Yazmin: <Multimedia omitido>
+10/4/2026, 6:10 a. m. - Yazmin: 
+10/4/2026, 6:11 a. m. - Benavides: Dimeor
+10/4/2026, 6:11 a. m. - Yazmin: <Multimedia omitido>
+10/4/2026, 6:11 a. m. - Benavides: <Multimedia omitido>
+10/4/2026, 6:11 a. m. - Yazmin: <Multimedia omitido>
+10/4/2026, 6:19 a. m. - Yazmin: <Multimedia omitido>
+10/4/2026, 6:27 a. m. - Yazmin: mor ya llegaron todos
+10/4/2026, 6:54 a. m. - Benavides: Te amo
+10/4/2026, 6:54 a. m. - Benavides: Mor esa sábana q me pusiste
+10/4/2026, 6:54 a. m. - Benavides: Era d consultorio
+10/4/2026, 6:58 a. m. - Yazmin: si
+10/4/2026, 6:58 a. m. - Yazmin: <Multimedia omitido>
+10/4/2026, 7:05 a. m. - Benavides: Pero q me Hiba a poner a decir q fue usted mor
+10/4/2026, 7:05 a. m. - Benavides: Comí callado
+10/4/2026, 7:05 a. m. - Benavides: Pero la jefe Vanessa delicado
+10/4/2026, 7:06 a. m. - Benavides: Jajajajaja
+10/4/2026, 7:06 a. m. - Benavides: Yo le dije jefe no sabía
+10/4/2026, 7:07 a. m. - Benavides: Grosera
+10/4/2026, 7:07 a. m. - Benavides: Te amo
+10/4/2026, 8:05 a. m. - Yazmin: yo por ayudar
+10/4/2026, 8:05 a. m. - Yazmin: y hasta se la tendi
+10/4/2026, 8:05 a. m. - Benavides: Si mor mio Hermosa
+10/4/2026, 8:05 a. m. - Benavides: No pasa nd mi reina preciosa
+10/4/2026, 8:05 a. m. - Benavides: Q me va tener d almuerzo
+10/4/2026, 8:05 a. m. - Benavides: O q me vas a gastar
+10/4/2026, 8:05 a. m. - Yazmin: mor si ve que el dolor era porque me iba a llegar el periodo
+10/4/2026, 8:06 a. m. - Yazmin: que quieres mor bello
+10/4/2026, 8:06 a. m. - Yazmin: estoy que me muero del dolor
+10/4/2026, 8:06 a. m. - Benavides: A como así bb
+10/4/2026, 8:06 a. m. - Benavides: Mor ps dime tú
+10/4/2026, 8:06 a. m. - Benavides: Enserio
+10/4/2026, 8:06 a. m. - Yazmin: si mi vida
+10/4/2026, 8:07 a. m. - Yazmin: no mor yo miro que hago mor
+10/4/2026, 8:07 a. m. - Benavides: Compre una pasta Pal dolor y cólicos
+10/4/2026, 8:07 a. m. - Benavides: Como así
+10/4/2026, 8:07 a. m. - Yazmin: si se almuerzo mor
+10/4/2026, 8:11 a. m. - Yazmin: mor entonces voy a cancelar la cita de las pestañas mor porque me da cosa que usted llegue y yo no le tenga almuerzo
+10/4/2026, 8:11 a. m. - Benavides: Bagre
+10/4/2026, 8:11 a. m. - Benavides: Jajajajaja
+10/4/2026, 8:11 a. m. - Benavides: O costilla d cerdo asada bbq
+10/4/2026, 8:11 a. m. - Benavides: Del hueso blanco
+10/4/2026, 8:11 a. m. - Benavides: O bagre
+10/4/2026, 8:11 a. m. - Benavides: Jajajajaja
+10/4/2026, 8:18 a. m. - Yazmin: a qué horas estás llegando mor
+10/4/2026, 8:22 a. m. - Yazmin: mor estoy como una llave
+10/4/2026, 8:26 a. m. - Benavides: Por la tarde bb SI DIOS QUIERE
+10/4/2026, 8:30 a. m. - Yazmin: bn mor
+10/4/2026, 10:06 a. m. - Benavides: Como vas reina
+10/4/2026, 11:54 a. m. - Yazmin: mal
+10/4/2026, 11:57 a. m. - Benavides: Y eso amor
+10/4/2026, 12:27 p. m. - Yazmin: tengo mucho dolor
+10/4/2026, 12:27 p. m. - Yazmin: y sangrado
+10/4/2026, 12:28 p. m. - Yazmin: tu sabes que es mi primer día con el periodo
+10/4/2026, 12:30 p. m. - Benavides: Me imagino reina
+10/4/2026, 1:00 p. m. - Benavides: Q haces bb
+10/4/2026, 1:07 p. m. - Benavides: Mor q haces
+10/4/2026, 1:48 p. m. - Yazmin: <Multimedia omitido>
+10/4/2026, 1:48 p. m. - Yazmin: a qué horas llegas mor
+10/4/2026, 1:49 p. m. - Benavides: Mor donde  estás
+10/4/2026, 2:05 p. m. - Benavides: <Multimedia omitido>
+10/4/2026, 2:46 p. m. - Yazmin: que cosita más bella
+10/4/2026, 2:46 p. m. - Yazmin: <Multimedia omitido>
+10/4/2026, 2:54 p. m. - Benavides: Mor usted hizo almuerzo
+10/4/2026, 3:06 p. m. - Benavides: Hola
+10/4/2026, 3:08 p. m. - Yazmin: ya viene
+10/4/2026, 3:08 p. m. - Yazmin: porque se lo voy hacer cuando ya venga viajando
+10/4/2026, 3:08 p. m. - Benavides: Si no hicistes mor
+10/4/2026, 3:08 p. m. - Benavides: Deja así mor
+10/4/2026, 3:08 p. m. - Benavides: Ya almorze más bn para comida si
+10/4/2026, 3:09 p. m. - Yazmin: <Multimedia omitido>
+10/4/2026, 3:09 p. m. - Benavides: Mor donde estas tú
+10/4/2026, 3:09 p. m. - Yazmin: <Multimedia omitido>
+10/4/2026, 3:09 p. m. - Benavides: Mor cuanto vale una libra d bagre bb
+10/4/2026, 3:10 p. m. - Benavides: Compra dos para mañana el desayuno
+10/4/2026, 3:10 p. m. - Benavides: Yo te doy el dinero
+10/4/2026, 3:10 p. m. - Benavides: SI DIOS QUIERE
+10/4/2026, 3:10 p. m. - Benavides: A bno mor mio Hermosa
+10/4/2026, 3:10 p. m. - Yazmin: <Multimedia omitido>
+10/4/2026, 3:12 p. m. - Benavides: A como así mor
+10/4/2026, 3:12 p. m. - Benavides: O dejé así bb hermosa
+10/4/2026, 3:12 p. m. - Benavides: Después me cocinas SI DIOS QUIERE
+10/4/2026, 3:12 p. m. - Benavides: Q vas hacer
+10/4/2026, 3:12 p. m. - Benavides: Dormir
+10/4/2026, 3:12 p. m. - Yazmin: <Multimedia omitido>
+10/4/2026, 3:13 p. m. - Yazmin: <Multimedia omitido>
+10/4/2026, 3:14 p. m. - Yazmin: <Multimedia omitido>
+10/4/2026, 3:14 p. m. - Yazmin: <Multimedia omitido>
+10/4/2026, 3:14 p. m. - Benavides: No mor
+10/4/2026, 3:14 p. m. - Benavides: Ya almorze
+10/4/2026, 3:14 p. m. - Benavides: Para dónde vas para tu casa bb
+10/4/2026, 3:14 p. m. - Benavides: Yo me demoró todavía bb hermosa
+10/4/2026, 3:15 p. m. - Benavides: O para dónde tú abuela
+10/4/2026, 3:15 p. m. - Yazmin: <Multimedia omitido>
+10/4/2026, 3:15 p. m. - Yazmin: <Multimedia omitido>
+10/4/2026, 3:16 p. m. - Benavides: No
+10/4/2026, 3:16 p. m. - Benavides: Ahorita le transfiero
+10/4/2026, 3:16 p. m. - Yazmin: <Multimedia omitido>
+10/4/2026, 3:16 p. m. - Benavides: Se me olvidó
+10/4/2026, 3:17 p. m. - Benavides: Cual video mor
+10/4/2026, 3:19 p. m. - Yazmin: <Multimedia omitido>
+10/4/2026, 3:22 p. m. - Benavides: Mor en guatape
+10/4/2026, 3:22 p. m. - Benavides: La moto reina
+10/4/2026, 3:24 p. m. - Yazmin: q como yo no e visto ese vídeo usted no me lo mostró
+10/4/2026, 3:29 p. m. - Benavides: Celosita no mas
+10/4/2026, 3:29 p. m. - Benavides: Q hace
+10/4/2026, 3:31 p. m. - Yazmin: <Multimedia omitido>
+10/4/2026, 3:31 p. m. - Yazmin: <Multimedia omitido>
+10/4/2026, 3:38 p. m. - Benavides: Grosera no más
+10/4/2026, 3:41 p. m. - Yazmin: usted con migo
+10/4/2026, 3:41 p. m. - Yazmin: no mi quieres
+10/4/2026, 3:48 p. m. - Benavides: Te amo
+10/4/2026, 3:48 p. m. - Benavides: Ponte pilas
+10/4/2026, 3:48 p. m. - Benavides: Q haces
+10/4/2026, 3:50 p. m. - Yazmin: <Multimedia omitido>
+10/4/2026, 3:50 p. m. - Benavides: No diga eso
+10/4/2026, 3:50 p. m. - Benavides: Tengo hambre
+10/4/2026, 3:50 p. m. - Yazmin: <Multimedia omitido>
+10/4/2026, 3:50 p. m. - Yazmin: le hago el pescado mor
+10/4/2026, 3:51 p. m. - Benavides: Eso se demora
+10/4/2026, 3:51 p. m. - Benavides: No y quiero ir al gym
+10/4/2026, 3:51 p. m. - Benavides: Compra un pollo asado
+10/4/2026, 3:51 p. m. - Benavides: Con ají
+10/4/2026, 3:51 p. m. - Benavides: Yo te doy el dinero
+10/4/2026, 3:51 p. m. - Yazmin: bn mot
+10/4/2026, 3:51 p. m. - Yazmin: ya llegó
+10/4/2026, 3:53 p. m. - Benavides: No amor
+10/4/2026, 3:53 p. m. - Benavides: Ya casi
+10/4/2026, 3:54 p. m. - Benavides: GRACIAS A DIOS
+10/4/2026, 3:55 p. m. - Yazmin: bn mor voy a ir a comprar el pollo mi vida
+10/4/2026, 3:55 p. m. - Benavides: Todavía no bb
+10/4/2026, 3:55 p. m. - Benavides: Te aviso reina hermosa
+10/4/2026, 3:55 p. m. - Yazmin: bn mot
+10/4/2026, 3:55 p. m. - Yazmin: t
+10/4/2026, 3:55 p. m. - Yazmin: e
+10/4/2026, 3:55 p. m. - Yazmin: a
+10/4/2026, 3:55 p. m. - Yazmin: m
+10/4/2026, 3:55 p. m. - Yazmin: o
+10/4/2026, 3:56 p. m. - Yazmin: <Multimedia omitido>
+10/4/2026, 3:57 p. m. - Benavides: ❤️
+10/4/2026, 4:13 p. m. - Yazmin: dónde vienes mor
+10/4/2026, 4:13 p. m. - Benavides: Te aviso para q compres el pollo bb
+10/4/2026, 4:21 p. m. - Yazmin: si mor
+10/4/2026, 4:21 p. m. - Yazmin: por eso no me ido para la casa mor
+10/4/2026, 4:21 p. m. - Yazmin: yo también voy a ir al gym hoy
+10/4/2026, 4:28 p. m. - Benavides: <Multimedia omitido>
+10/4/2026, 4:30 p. m. - Yazmin: bn mor
+10/4/2026, 4:30 p. m. - Benavides: <Multimedia omitido>
+10/4/2026, 4:30 p. m. - Yazmin: bn mor
+10/4/2026, 4:30 p. m. - Benavides: <Multimedia omitido>
+10/4/2026, 4:31 p. m. - Yazmin: bn mor
+10/4/2026, 4:32 p. m. - Benavides: Arto ají bb hermosa
+10/4/2026, 4:45 p. m. - Yazmin: ya llegó mor
+10/4/2026, 4:54 p. m. - Benavides: Si mor
+10/4/2026, 4:54 p. m. - Benavides: Donde estas
+10/4/2026, 6:31 p. m. - Yazmin: en la casa
+10/4/2026, 6:38 p. m. - Benavides: Me respetas
+10/4/2026, 8:15 p. m. - Benavides: Q haces
+10/4/2026, 8:58 p. m. - Yazmin: estoy en la casa recogiendo uniformes
+10/4/2026, 8:58 p. m. - Benavides: Bn
+10/4/2026, 8:58 p. m. - Yazmin: y tú
+10/4/2026, 8:58 p. m. - Yazmin: ya llegastes mor
+10/4/2026, 8:58 p. m. - Benavides: Ya voy para haya
+10/4/2026, 8:58 p. m. - Yazmin: bn mor
+10/4/2026, 8:58 p. m. - Yazmin: porque yo no tengo llaves
+10/4/2026, 8:59 p. m. - Benavides: Te aviso cuando esté en casa para q llegues bb
+10/4/2026, 8:59 p. m. - Yazmin: bn mor
+10/4/2026, 8:59 p. m. - Benavides: Voy a relajarme
+10/4/2026, 9:23 p. m. - Benavides: Mor
+10/4/2026, 9:53 p. m. - Yazmin: hola
+10/4/2026, 9:53 p. m. - Yazmin: mor
+10/4/2026, 9:53 p. m. - Yazmin: ya llegó
+10/4/2026, 9:53 p. m. - Yazmin: me abia dormido
+10/4/2026, 9:55 p. m. - Yazmin: hola
+10/4/2026, 9:55 p. m. - Yazmin: mor
+10/4/2026, 9:55 p. m. - Yazmin: hola
+10/4/2026, 9:55 p. m. - Yazmin: hola
+10/4/2026, 9:55 p. m. - Yazmin: hola
+10/4/2026, 9:56 p. m. - Yazmin: hola
+10/4/2026, 9:56 p. m. - Yazmin: hola
+10/4/2026, 9:56 p. m. - Yazmin: hola
+10/4/2026, 9:56 p. m. - Yazmin: hola
+10/4/2026, 9:56 p. m. - Benavides: Hola mor ya le aviso
+10/4/2026, 9:56 p. m. - Yazmin: bn
+10/4/2026, 9:56 p. m. - Yazmin: pensé que ya avias llegado
+10/4/2026, 10:04 p. m. - Benavides: Grosera
+10/4/2026, 10:04 p. m. - Benavides: Invitaron un porrito mor
+10/4/2026, 10:04 p. m. - Benavides: Me esperas
+10/4/2026, 10:44 p. m. - Benavides: <Multimedia omitido>
+11/4/2026, 7:17 a. m. - Benavides: Como vas mor
+11/4/2026, 7:38 a. m. - Yazmin: hola
+11/4/2026, 7:38 a. m. - Yazmin: mor
+11/4/2026, 7:38 a. m. - Yazmin: alistando todo para ortopedia
+11/4/2026, 7:38 a. m. - Yazmin: hoy hay 30 infitraciones
+11/4/2026, 7:39 a. m. - Benavides: Hay como así
+11/4/2026, 7:39 a. m. - Benavides: Volteo en forma amor
+11/4/2026, 7:40 a. m. - Yazmin: y 6 procedimientos
+11/4/2026, 7:40 a. m. - Yazmin: más dos clavículas de la urgencia
+11/4/2026, 7:44 a. m. - Benavides: Huy como así reinota
+11/4/2026, 7:47 a. m. - Yazmin: si mor bello
+11/4/2026, 8:36 a. m. - Benavides: Te amo
+11/4/2026, 9:12 a. m. - Yazmin: yo más mor
+11/4/2026, 9:13 a. m. - Benavides: Ponte pilas
+11/4/2026, 10:14 a. m. - Yazmin: te amo mucho
+11/4/2026, 10:40 a. m. - Benavides: Te amo más mor mio hermosa
+11/4/2026, 10:40 a. m. - Benavides: Y desayuno
+11/4/2026, 12:02 p. m. - Yazmin: nada
+11/4/2026, 12:02 p. m. - Benavides: Y tienes hambre mor
+11/4/2026, 12:02 p. m. - Benavides: Tú almuerzo
+11/4/2026, 12:02 p. m. - Yazmin: y pido ahora
+11/4/2026, 12:02 p. m. - Yazmin: dónde pido el almuerzo
+11/4/2026, 12:02 p. m. - Yazmin: mor
+11/4/2026, 12:03 p. m. - Benavides: Segura reinota hermosa
+11/4/2026, 12:03 p. m. - Benavides: Como vas
+11/4/2026, 12:03 p. m. - Yazmin: si mor bello
+11/4/2026, 12:03 p. m. - Benavides: Te extraño
+11/4/2026, 12:03 p. m. - Yazmin: 2 apéndices de urgencias
+11/4/2026, 12:03 p. m. - Yazmin: 3 legrados de gineco más
+11/4/2026, 12:03 p. m. - Benavides: Enserio q pereza
+11/4/2026, 12:03 p. m. - Benavides: Huy no DIOS MÍO
+11/4/2026, 12:04 p. m. - Yazmin: si mor
+11/4/2026, 12:04 p. m. - Yazmin: y yo con estos cólicos mor
+11/4/2026, 12:04 p. m. - Yazmin: <Multimedia omitido>
+11/4/2026, 12:06 p. m. - Benavides: <Multimedia omitido>
+11/4/2026, 12:17 p. m. - Yazmin: bn mor gracias
+11/4/2026, 12:43 p. m. - Yazmin: que haces
+11/4/2026, 12:44 p. m. - Benavides: En el gym bb
+11/4/2026, 12:44 p. m. - Benavides: Y tú
+11/4/2026, 12:44 p. m. - Yazmin: entrando paciente
+11/4/2026, 12:45 p. m. - Yazmin: y mi foto
+11/4/2026, 12:45 p. m. - Benavides: Ya ahorita la envío reinota hermosa
+11/4/2026, 12:48 p. m. - Yazmin: bn mor
+11/4/2026, 12:50 p. m. - Benavides: Te amo mor
+11/4/2026, 1:02 p. m. - Yazmin: yo más mi vida
+11/4/2026, 3:22 p. m. - Yazmin: hola
+11/4/2026, 3:22 p. m. - Yazmin: mor
+11/4/2026, 3:22 p. m. - Yazmin: se olvidó de mi
+11/4/2026, 3:22 p. m. - Yazmin: ya no mi quieres
+11/4/2026, 3:23 p. m. - Benavides: Te extraño bb
+11/4/2026, 3:23 p. m. - Benavides: Q haces
+11/4/2026, 3:23 p. m. - Benavides: Como vas
+11/4/2026, 3:23 p. m. - Yazmin: asiendo notas mor porque no hay sistema
+11/4/2026, 3:23 p. m. - Yazmin: y tú
+11/4/2026, 3:25 p. m. - Benavides: Como así
+11/4/2026, 3:25 p. m. - Benavides: Acostado
+11/4/2026, 3:25 p. m. - Benavides: A tu espera bb
+11/4/2026, 3:26 p. m. - Benavides: Q me vas a gastar
+11/4/2026, 3:36 p. m. - Yazmin: que quieres mor
+11/4/2026, 3:36 p. m. - Yazmin: vamos a ir a la casa los dos a pinerle el suero a mi hermano mor
+11/4/2026, 3:37 p. m. - Benavides: Huy como así mor
+11/4/2026, 3:37 p. m. - Benavides: Mmmmmm
+11/4/2026, 4:05 p. m. - Yazmin: vamos
+11/4/2026, 4:05 p. m. - Yazmin: o de cuánto estas mi vida
+11/4/2026, 4:13 p. m. - Benavides: Mmmmm
+11/4/2026, 4:13 p. m. - Benavides: Mor estoy d segundo
+11/4/2026, 4:13 p. m. - Benavides: Yo te espero bb hermosa
+11/4/2026, 4:17 p. m. - Yazmin: bn mor bello
+11/4/2026, 4:17 p. m. - Yazmin: que quieres de cenar mor
+11/4/2026, 4:18 p. m. - Benavides: Y donde tienes q ir bb
+11/4/2026, 5:01 p. m. - Yazmin: a dónde la abuela mor
+11/4/2026, 5:02 p. m. - Yazmin: el está haya llegó está mañana de medellín
+11/4/2026, 5:02 p. m. - Benavides: Mmm delicado bb
+11/4/2026, 5:02 p. m. - Yazmin: cómo vas mor
+11/4/2026, 5:02 p. m. - Benavides: A ti  espera
+11/4/2026, 5:02 p. m. - Benavides: Ingrata
+11/4/2026, 5:03 p. m. - Yazmin: te amo mi vida
+11/4/2026, 5:03 p. m. - Benavides: O no vienes hoy
+11/4/2026, 5:04 p. m. - Yazmin: si
+11/4/2026, 5:04 p. m. - Yazmin: mor
+11/4/2026, 5:05 p. m. - Benavides: Ponte pilas
+11/4/2026, 5:05 p. m. - Benavides: Entcs para q nos arrunchamos
+11/4/2026, 5:06 p. m. - Yazmin: ojalá no lo llamen mor
+11/4/2026, 5:06 p. m. - Benavides: Usted no me quiere
+11/4/2026, 5:13 p. m. - Yazmin: cómo que no mor
+11/4/2026, 5:32 p. m. - Benavides: No te demores bb
+11/4/2026, 5:39 p. m. - Benavides: Ya salistes bb
+11/4/2026, 6:14 p. m. - Yazmin: amor no yo salgo a las 7
+11/4/2026, 6:14 p. m. - Yazmin: y eso después que revisan todo
+11/4/2026, 6:15 p. m. - Benavides: A q horas
+11/4/2026, 6:15 p. m. - Benavides: Entncs no vienes bb
+11/4/2026, 6:15 p. m. - Yazmin: pues a lo que salga mor
+11/4/2026, 6:18 p. m. - Benavides: A q horas mor
+11/4/2026, 6:18 p. m. - Yazmin: después de las 7
+11/4/2026, 6:18 p. m. - Yazmin: porque mor
+11/4/2026, 6:18 p. m. - Yazmin: que tienes para hacer
+11/4/2026, 6:28 p. m. - Benavides: Nd y tú
+11/4/2026, 6:28 p. m. - Benavides: Reina
+11/4/2026, 6:29 p. m. - Benavides: O te vas a ocupar
+11/4/2026, 6:33 p. m. - Yazmin: nada
+11/4/2026, 6:34 p. m. - Yazmin: porque mi hermano no a conseguido las cosas
+11/4/2026, 6:35 p. m. - Benavides: A bno muévase
+11/4/2026, 6:35 p. m. - Benavides: Va uno a comer tarde siempre
+11/4/2026, 6:36 p. m. - Benavides: Mor mira en el cuadro d turno quién recibe referencia
+11/4/2026, 6:36 p. m. - Benavides: Please
+11/4/2026, 6:37 p. m. - Yazmin: cómo así
+11/4/2026, 6:37 p. m. - Yazmin: Adriana
+11/4/2026, 6:37 p. m. - Yazmin: ella recibe ahora
+11/4/2026, 6:38 p. m. - Benavides: Ya vio bb
+11/4/2026, 6:38 p. m. - Benavides: Está segura
+11/4/2026, 6:38 p. m. - Benavides: A no me vas a invitar nd
+11/4/2026, 6:38 p. m. - Benavides: Bno ps gracias
+11/4/2026, 6:38 p. m. - Yazmin: si mor
+11/4/2026, 6:38 p. m. - Benavides: Yo le digo a mi mamá q me d comida entcs
+11/4/2026, 6:38 p. m. - Yazmin: si también mor
+11/4/2026, 6:39 p. m. - Yazmin: cómo le pregunté que que querías y no le dijo nada mor
+11/4/2026, 6:40 p. m. - Benavides: Huevitos
+11/4/2026, 6:40 p. m. - Benavides: D tu sazón
+11/4/2026, 6:40 p. m. - Benavides: O me va dar hamburguesa
+11/4/2026, 6:43 p. m. - Yazmin: lo que tú quieras mor
+11/4/2026, 6:43 p. m. - Yazmin: si son huevos dime para comprar las cosas saliendo
+11/4/2026, 6:43 p. m. - Yazmin: o si es amburgue dime para organizarme
+11/4/2026, 6:43 p. m. - Benavides: Mor pedimos domicilio
+11/4/2026, 6:43 p. m. - Benavides: Para ver la peli
+11/4/2026, 6:44 p. m. - Benavides: D una vez apenas llegué no voy a salir a ningún lado
+11/4/2026, 6:44 p. m. - Benavides: O quieres preparar
+11/4/2026, 6:44 p. m. - Benavides: Opina bb hermosa
+11/4/2026, 6:46 p. m. - Yazmin: de dónde la vas a pedir
+11/4/2026, 6:47 p. m. - Yazmin: porque comprar los huevos y el maíz y los champiñones sale casi lo mismo solo que le queda para mañana
+11/4/2026, 7:08 p. m. - Benavides: Mor ps dime tú mi reina
+11/4/2026, 7:09 p. m. - Benavides: Como te sientes
+11/4/2026, 7:10 p. m. - Yazmin: ya voy saliendo mor
+11/4/2026, 7:10 p. m. - Benavides: GRACIAS A DIOS
+11/4/2026, 10:34 p. m. - Benavides: ‎italian.vcf (archivo adjunto)
+11/4/2026, 10:47 p. m. - Benavides: ‎Bendita Hamburguesa.vcf (archivo adjunto)
+11/4/2026, 10:54 p. m. - Yazmin: 3228556312
+12/4/2026, 9:07 a. m. - Benavides: Morn
+12/4/2026, 9:07 a. m. - Benavides: Un favor si
+12/4/2026, 9:08 a. m. - Benavides: Me va buscar un repuesto d la moto mor q estaba guardado en el chifonier d la ropa mor
+12/4/2026, 9:08 a. m. - Benavides: Está nuevo dice bajaj
+12/4/2026, 9:08 a. m. - Benavides: Creo q son unas pastillas d freno si reina
+12/4/2026, 9:08 a. m. - Benavides: Please
+12/4/2026, 9:29 a. m. - Yazmin: bn
+12/4/2026, 9:45 a. m. - Benavides: Me avisa mor
+12/4/2026, 9:46 a. m. - Benavides: Por q tengo q enviarle foto al mecánico mor
+12/4/2026, 10:04 a. m. - Yazmin: en lo que hay guardado hay es una bombilla
+12/4/2026, 10:05 a. m. - Benavides: Mor y tambn una cosa q dice bajaj
+12/4/2026, 10:05 a. m. - Benavides: Mor
+12/4/2026, 10:05 a. m. - Benavides: Q es d los frenos
+12/4/2026, 10:05 a. m. - Benavides: Est nuevo
+12/4/2026, 10:05 a. m. - Benavides: Mor
+12/4/2026, 10:05 a. m. - Benavides: Estaba en la parte de abajo donde estaban lo sodios
+12/4/2026, 10:05 a. m. - Benavides: Búsquelo pero si se perdió ni modo reina
+12/4/2026, 10:05 a. m. - Yazmin: yo todo eso lo eche en la bolsa roja
+12/4/2026, 10:05 a. m. - Yazmin: <Multimedia omitido>
+12/4/2026, 10:06 a. m. - Benavides: Mor está en una bolsa transparente
+12/4/2026, 10:06 a. m. - Benavides: Mi vida hermosa
+12/4/2026, 10:06 a. m. - Benavides: Eso parece q fuera como llanta bb
+12/4/2026, 10:06 a. m. - Benavides: A q vaina
+12/4/2026, 10:08 a. m. - Yazmin: la voy a seguir buscando
+12/4/2026, 10:08 a. m. - Benavides: Mira en el primer cajón
+12/4/2026, 10:08 a. m. - Benavides: Yo la había visto
+12/4/2026, 10:08 a. m. - Benavides: Pero no recuerdo bb hermosa
+12/4/2026, 10:08 a. m. - Yazmin: bn igualmente estoy limpiando todos los cajones
+12/4/2026, 10:09 a. m. - Benavides: Bno mor
+12/4/2026, 10:09 a. m. - Benavides: Sáqueme esa ropa vieja
+12/4/2026, 10:09 a. m. - Benavides: Déjeme solo loas nuevos q me pongo mor please
+12/4/2026, 10:09 a. m. - Benavides: Te amo
+12/4/2026, 10:09 a. m. - Benavides: Arto bagre
+12/4/2026, 10:09 a. m. - Benavides: Pa llenarla d leche mor
+12/4/2026, 10:12 a. m. - Yazmin: le preparo bagre hoy
+12/4/2026, 10:12 a. m. - Yazmin: para ir a comprarlo
+12/4/2026, 10:12 a. m. - Yazmin: porque como dijo que no ibas a desayunar
+12/4/2026, 10:12 a. m. - Yazmin: y la mamá está asiendo almuerzo
+12/4/2026, 10:13 a. m. - Benavides: Pero ella va hacer bagre
+12/4/2026, 10:13 a. m. - Benavides: Ella no le dijo q comprara
+12/4/2026, 10:13 a. m. - Yazmin: no mor
+12/4/2026, 10:13 a. m. - Yazmin: ella noe.a dicho nada
+12/4/2026, 10:13 a. m. - Benavides: Pregúntele
+12/4/2026, 10:24 a. m. - Benavides: Llevo pan para mañana SI DIOS QUIERE
+12/4/2026, 10:24 a. m. - Benavides: Con chocolate
+12/4/2026, 10:35 a. m. - Yazmin: bn mor
+12/4/2026, 10:35 a. m. - Yazmin: para mí me traes se sal ya no de dulce mor
+12/4/2026, 10:49 a. m. - Benavides: Mor vienes por ellos al hospital
+12/4/2026, 11:01 a. m. - Yazmin: bn mor
+12/4/2026, 11:01 a. m. - Yazmin: <Multimedia omitido>
+12/4/2026, 11:02 a. m. - Benavides: Mor a mí me parece q yo alcanze a ver a su papá mor
+12/4/2026, 11:02 a. m. - Benavides: Mor armeme dos porros melos si bb 3
+12/4/2026, 11:02 a. m. - Benavides: Please
+12/4/2026, 11:03 a. m. - Yazmin: bn mor
+12/4/2026, 11:03 a. m. - Benavides: Mor hago esta a dorada lijero
+12/4/2026, 11:04 a. m. - Yazmin: depronto porque el negociaba ganado
+12/4/2026, 11:04 a. m. - Benavides: Y q rico ir a tirar baño mor o a la bufalera
+12/4/2026, 11:04 a. m. - Benavides: Hacemos el amor en el río
+12/4/2026, 11:04 a. m. - Yazmin: bn mor
+12/4/2026, 11:04 a. m. - Benavides: O nos arrunchamos mejor
+12/4/2026, 11:04 a. m. - Benavides: Por q podemos ir al 11 a tirar baño mor
+12/4/2026, 11:04 a. m. - Yazmin: salgamos con la mamá ya que ella está aquí también
+12/4/2026, 11:05 a. m. - Benavides: Ella no sale se va para dorada
+12/4/2026, 11:05 a. m. - Benavides: Más bn quedémonos en casa mor
+12/4/2026, 11:05 a. m. - Benavides: Mejor
+12/4/2026, 11:06 a. m. - Yazmin: nooo
+12/4/2026, 11:06 a. m. - Benavides: Si mejor amor
+12/4/2026, 11:06 a. m. - Yazmin: vamos al río
+12/4/2026, 11:06 a. m. - Benavides: Te hablo ahora no mor
+12/4/2026, 11:06 a. m. - Benavides: No aventuriemos mejor
+12/4/2026, 11:06 a. m. - Benavides: Deja así
+12/4/2026, 11:06 a. m. - Yazmin: porque
+12/4/2026, 11:08 a. m. - Benavides: Si le hace el favor d los porritos
+12/4/2026, 11:26 a. m. - Yazmin: si mor
+12/4/2026, 12:01 p. m. - Yazmin: <Multimedia omitido>
+12/4/2026, 12:18 p. m. - Benavides: Te amo
+12/4/2026, 12:21 p. m. - Yazmin: yo más mor
+12/4/2026, 1:54 p. m. - Yazmin: cómo vas mor
+12/4/2026, 2:11 p. m. - Benavides: Bn mor mio Hermosa
+12/4/2026, 2:11 p. m. - Benavides: Ya salí
+12/4/2026, 3:22 p. m. - Benavides: Morb
+12/4/2026, 3:22 p. m. - Benavides: Si lo encontró
+12/4/2026, 3:22 p. m. - Benavides: Me lo están preguntando
+12/4/2026, 3:22 p. m. - Benavides: 
+12/4/2026, 3:23 p. m. - Yazmin: no nada mor
+12/4/2026, 3:24 p. m. - Benavides: Q vaina
+12/4/2026, 3:24 p. m. - Yazmin: y el no lo vende mor
+12/4/2026, 3:24 p. m. - Yazmin: yo le doy la plata mi vida
+12/4/2026, 3:27 p. m. - Benavides: Dios mío
+12/4/2026, 3:27 p. m. - Benavides: A ps era para economízar
+12/4/2026, 4:09 p. m. - Yazmin: si lo sé mor
+12/4/2026, 4:47 p. m. - Benavides: Q haces
+12/4/2026, 4:47 p. m. - Benavides: No lo encontró
+12/4/2026, 5:46 p. m. - Yazmin: <Multimedia omitido>
+12/4/2026, 5:48 p. m. - Benavides: <Multimedia omitido>
+12/4/2026, 5:53 p. m. - Yazmin: <Multimedia omitido>
+12/4/2026, 5:55 p. m. - Benavides: Mmmmm
+12/4/2026, 5:56 p. m. - Yazmin: si mor
+12/4/2026, 7:07 p. m. - Yazmin: 
+12/4/2026, 7:53 p. m. - Yazmin: hola
+12/4/2026, 7:53 p. m. - Yazmin: mor
+12/4/2026, 7:54 p. m. - Yazmin: vnaso a salir a dar una vueltita
+12/4/2026, 7:54 p. m. - Yazmin: para ponerme bonita
+12/4/2026, 7:54 p. m. - Benavides: Mor tú quieres
+12/4/2026, 7:54 p. m. - Benavides: O cuando descanse
+12/4/2026, 7:54 p. m. - Benavides: Mejor reina
+12/4/2026, 7:56 p. m. - Yazmin: mor pues si quería ir a distraerme un ratico pero si estás cansado mor yo lo entiendo
+12/4/2026, 7:57 p. m. - Yazmin: <Multimedia omitido>
+12/4/2026, 7:57 p. m. - Yazmin: <Multimedia omitido>
+12/4/2026, 7:57 p. m. - Yazmin: cómo me muerde
+12/4/2026, 7:57 p. m. - Benavides: Jajajajaja
+12/4/2026, 7:57 p. m. - Benavides: Si mor mio Hermosa
+12/4/2026, 7:58 p. m. - Yazmin: dónde estoy llega
+12/4/2026, 7:58 p. m. - Yazmin: <Multimedia omitido>
+12/4/2026, 8:03 p. m. - Benavides: La quiere
+12/4/2026, 8:04 p. m. - Benavides: Igual q la perra
+12/4/2026, 8:04 p. m. - Benavides: Mor q rico una mora en leche tipo yogurt
+12/4/2026, 8:04 p. m. - Yazmin: <Multimedia omitido>
+12/4/2026, 8:04 p. m. - Benavides: Ponte pilas
+12/4/2026, 8:04 p. m. - Yazmin: bn mor ahora se la hago
+12/4/2026, 8:04 p. m. - Yazmin: si mor tengo el cabello en tratamiento
+12/4/2026, 8:05 p. m. - Yazmin: ya me lo voy a juagar
+12/4/2026, 8:05 p. m. - Benavides: Dale mi vida hermosa
+12/4/2026, 8:05 p. m. - Benavides: No hay afán
+12/4/2026, 8:06 p. m. - Yazmin: <Multimedia omitido>
+12/4/2026, 8:09 p. m. - Benavides: Hermosa carajo
+12/4/2026, 8:09 p. m. - Benavides: Como le saca los piojos
+12/4/2026, 8:10 p. m. - Yazmin: si
+12/4/2026, 8:12 p. m. - Benavides: Te amo
+12/4/2026, 8:12 p. m. - Benavides: Ponte pilas
+12/4/2026, 8:12 p. m. - Benavides: Para acostarnos jajajajaja
+12/4/2026, 8:13 p. m. - Yazmin: <Multimedia omitido>
+13/4/2026, 7:52 a. m. - Benavides: Te amo
+13/4/2026, 9:45 a. m. - Yazmin: yo más
+13/4/2026, 9:48 a. m. - Benavides: Ponte pilas
+13/4/2026, 10:10 a. m. - Yazmin: <Multimedia omitido>
+13/4/2026, 10:15 a. m. - Benavides: Mor voy para casa
+13/4/2026, 10:15 a. m. - Benavides: Ponte pilas reina
+13/4/2026, 10:16 a. m. - Benavides: Oistes
+13/4/2026, 11:17 a. m. - Yazmin: bn mor
+13/4/2026, 11:17 a. m. - Yazmin: te amo mucho mi viejo
+13/4/2026, 11:17 a. m. - Benavides: Te amo más reinóta hermosa
+13/4/2026, 11:17 a. m. - Yazmin: ya casi está el almuerzo
+13/4/2026, 11:19 a. m. - Benavides: Te amo
+13/4/2026, 11:19 a. m. - Benavides: Me quiero comer esa cola bb
+13/4/2026, 11:43 a. m. - Yazmin: 🦽
+13/4/2026, 11:50 a. m. - Benavides: Más grosera
+13/4/2026, 1:01 p. m. - Yazmin: <Multimedia omitido>
+13/4/2026, 1:06 p. m. - Benavides: Hay enserio mor
+13/4/2026, 1:06 p. m. - Benavides: 🙈🙈
+13/4/2026, 1:06 p. m. - Benavides: Te amo
+13/4/2026, 1:09 p. m. - Yazmin: y porque esa carita
+13/4/2026, 1:09 p. m. - Yazmin: mor mio
+13/4/2026, 1:11 p. m. - Benavides: Tan bella carajo
+13/4/2026, 1:13 p. m. - Yazmin: <Multimedia omitido>
+13/4/2026, 1:14 p. m. - Benavides: Mor te amo mucho
+13/4/2026, 1:14 p. m. - Benavides: Cuanto te debo
+13/4/2026, 1:14 p. m. - Benavides: Reina
+13/4/2026, 1:14 p. m. - Yazmin: de que mor
+13/4/2026, 1:14 p. m. - Yazmin: y también le llegó lo de la mamá
+13/4/2026, 1:14 p. m. - Yazmin: ya casi vienes mor
+13/4/2026, 1:14 p. m. - Benavides: Yo q te debo mi reina hermosa
+13/4/2026, 1:14 p. m. - Benavides: Y lo tuyo bb mia
+13/4/2026, 1:14 p. m. - Benavides: Si ya casi mi reina hermosa
+13/4/2026, 1:14 p. m. - Yazmin: también me llegó
+13/4/2026, 1:14 p. m. - Yazmin: los pantalones hermosos
+13/4/2026, 1:14 p. m. - Benavides: Me toca hacer nota aseo mor
+13/4/2026, 1:15 p. m. - Benavides: Ya estoy entregando paciente
+13/4/2026, 1:15 p. m. - Benavides: Reina hermosa
+13/4/2026, 1:15 p. m. - Yazmin: me gustaron arto
+13/4/2026, 1:15 p. m. - Yazmin: porque sin así como me gustan
+13/4/2026, 1:15 p. m. - Yazmin: <Multimedia omitido>
+13/4/2026, 1:16 p. m. - Yazmin: <Multimedia omitido>
+13/4/2026, 1:20 p. m. - Benavides: Pa ti mor mio Hermosa
+13/4/2026, 1:31 p. m. - Yazmin: si
+13/4/2026, 1:31 p. m. - Yazmin: los que encargue a 45 cada uno
+13/4/2026, 1:33 p. m. - Yazmin: mor cuántos chorizos son para hacerle de bufalo
+13/4/2026, 1:33 p. m. - Yazmin: 1 o dos
+13/4/2026, 1:37 p. m. - Benavides: Grosera mia
+13/4/2026, 1:40 p. m. - Yazmin: <Multimedia omitido>
+13/4/2026, 1:41 p. m. - Benavides: 1 bb
+13/4/2026, 1:41 p. m. - Yazmin: bn mor
+13/4/2026, 1:41 p. m. - Benavides: Hay mor mio Hermosa
+13/4/2026, 1:41 p. m. - Benavides: Tú eres muy bella Conmigo
+13/4/2026, 1:42 p. m. - Yazmin: pero esas son viajeras
+13/4/2026, 1:42 p. m. - Benavides: Como así amor
+13/4/2026, 1:43 p. m. - Yazmin: ya se da cuanta cuando llegue mor
+13/4/2026, 1:43 p. m. - Yazmin: 
+13/4/2026, 2:22 p. m. - Yazmin: por alcanzo a ir al gym
+13/4/2026, 2:22 p. m. - Yazmin: mientras tú llegas o no mor
+13/4/2026, 2:27 p. m. - Benavides: Ya casi voy reina
+13/4/2026, 2:27 p. m. - Benavides: Ya tú me dirás bb
+13/4/2026, 2:32 p. m. - Yazmin: bn mor te espero
+13/4/2026, 2:38 p. m. - Yazmin: <Multimedia omitido>
+13/4/2026, 2:45 p. m. - Benavides: Ya voy pa la casa
+13/4/2026, 3:01 p. m. - Benavides: 
+13/4/2026, 3:01 p. m. - Benavides: <Multimedia omitido>
+13/4/2026, 3:03 p. m. - Benavides: Hola mor
+13/4/2026, 3:03 p. m. - Benavides: Estás tocando
+13/4/2026, 3:03 p. m. - Benavides: Estoy en el baño bb
+13/4/2026, 3:03 p. m. - Yazmin: bn mor
+13/4/2026, 3:04 p. m. - Yazmin: <Multimedia omitido>
+13/4/2026, 3:05 p. m. - Benavides: Mor yo te transfiero
+13/4/2026, 3:05 p. m. - Benavides: La transferencia
+13/4/2026, 3:05 p. m. - Benavides: Mi vida hermosa
+13/4/2026, 3:05 p. m. - Yazmin: <Multimedia omitido>
+13/4/2026, 3:06 p. m. - Benavides: Quiero cojerte
+13/4/2026, 3:06 p. m. - Benavides: Mor te amo
+13/4/2026, 3:06 p. m. - Benavides: Eres única y especial
+13/4/2026, 3:06 p. m. - Benavides: Oistes
+13/4/2026, 3:06 p. m. - Benavides: Nunca lo olvides
+13/4/2026, 3:07 p. m. - Benavides: Mi psiquiátrica d mi corazón
+13/4/2026, 5:03 p. m. - Yazmin: <Multimedia omitido>
+13/4/2026, 5:10 p. m. - Benavides: ??
+13/4/2026, 5:18 p. m. - Yazmin: le están cortando la cola
+13/4/2026, 5:24 p. m. - Benavides: Mmmm mmmmmm
+13/4/2026, 5:25 p. m. - Yazmin: 
+13/4/2026, 5:25 p. m. - Benavides: Mor estoy en el gym bb
+13/4/2026, 5:28 p. m. - Yazmin: bn mi vida
+13/4/2026, 5:34 p. m. - Yazmin: 
+13/4/2026, 5:37 p. m. - Yazmin: <Multimedia omitido>
+13/4/2026, 5:40 p. m. - Benavides: Mor se me pasó mi vida hermosa
+13/4/2026, 5:40 p. m. - Benavides: Mm q vaina
+13/4/2026, 5:40 p. m. - Benavides: DIOS MIO
+13/4/2026, 5:48 p. m. - Yazmin: y te lleve los audífonos
+13/4/2026, 6:06 p. m. - Benavides: Mor dile a mi mamá q me aze la carne para q no te coja la tarde bb
+13/4/2026, 6:18 p. m. - Benavides: Si mor mio Hermosa
+13/4/2026, 6:19 p. m. - Yazmin: si mor
+13/4/2026, 6:29 p. m. - Yazmin: <Multimedia omitido>
+13/4/2026, 6:29 p. m. - Benavides: Cuanto vale mor
+13/4/2026, 6:30 p. m. - Benavides: Yo te lo doy bb hermosa
+13/4/2026, 6:40 p. m. - Yazmin: <Multimedia omitido>
+13/4/2026, 6:47 p. m. - Benavides: <Multimedia omitido>
+13/4/2026, 7:29 p. m. - Benavides: No me quieres ingrata
+13/4/2026, 7:40 p. m. - Yazmin: yo te amo
+13/4/2026, 7:40 p. m. - Yazmin: y usted me lo quiere quitar en la silla
+13/4/2026, 7:43 p. m. - Benavides: Como así mor
+13/4/2026, 7:43 p. m. - Benavides: Sisisisi
+13/4/2026, 7:43 p. m. - Benavides: Ingrata
+13/4/2026, 8:44 p. m. - Yazmin: y mi foto
+13/4/2026, 8:45 p. m. - Yazmin: cómo te fue con los audífonos mor mío bello
+13/4/2026, 8:45 p. m. - Benavides: <Multimedia omitido>
+13/4/2026, 8:57 p. m. - Yazmin: bn mor
+13/4/2026, 8:58 p. m. - Yazmin: y ya comió mor
+13/4/2026, 8:58 p. m. - Benavides: Estoy en esas bb
+13/4/2026, 8:58 p. m. - Yazmin: y como me quedaron los frijoles
+13/4/2026, 9:04 p. m. - Benavides: Super rico mi reina hermosa
+13/4/2026, 9:06 p. m. - Yazmin: que BN mor
+13/4/2026, 9:09 p. m. - Benavides: Tú q haces
+13/4/2026, 9:09 p. m. - Benavides: Como vas reinota
+13/4/2026, 9:13 p. m. - Yazmin: con esto full
+13/4/2026, 9:13 p. m. - Yazmin: y sin sistema
+13/4/2026, 10:32 p. m. - Benavides: Y eso reina
+13/4/2026, 10:35 p. m. - Yazmin: no hay
+13/4/2026, 10:36 p. m. - Benavides: Todavía reina
+13/4/2026, 10:46 p. m. - Yazmin: si mor
+13/4/2026, 11:10 p. m. - Benavides: Te amo
+13/4/2026, 11:10 p. m. - Benavides: Voy a dormir
+13/4/2026, 11:10 p. m. - Benavides: DIOS TE BENDIGA
+13/4/2026, 11:28 p. m. - Yazmin: descansa mor
+14/4/2026, 4:04 a. m. - Benavides: Mor voy d vital bb hermosa
+14/4/2026, 6:09 a. m. - Yazmin: hola
+14/4/2026, 6:10 a. m. - Yazmin: mor mío bns días
+14/4/2026, 6:10 a. m. - Yazmin: para donde salio
+14/4/2026, 6:22 a. m. - Benavides: Rionegro
+14/4/2026, 6:26 a. m. - Yazmin: lejos mor mio
+14/4/2026, 6:36 a. m. - Yazmin: llegas  desayunar
+14/4/2026, 6:36 a. m. - Yazmin: para hacerle desayuno mor
+14/4/2026, 6:37 a. m. - Yazmin: o me voy para la casa mi vida
+14/4/2026, 6:52 a. m. - Benavides: Si ve para ti casa
+14/4/2026, 6:52 a. m. - Benavides: Reina
+14/4/2026, 6:52 a. m. - Benavides: Yo me demoró
+14/4/2026, 6:52 a. m. - Benavides: SI DIOS QUIERE
+14/4/2026, 6:58 a. m. - Yazmin: bn mor
+14/4/2026, 6:58 a. m. - Yazmin: mio te amo mucho
+14/4/2026, 7:34 a. m. - Benavides: Te amo más
+14/4/2026, 7:56 a. m. - Yazmin: mor y el almuerzo
+14/4/2026, 7:56 a. m. - Yazmin: o te dejo algo echo
+14/4/2026, 7:58 a. m. - Benavides: No deja así
+14/4/2026, 7:58 a. m. - Benavides: Mor
+14/4/2026, 7:59 a. m. - Benavides: Si quiere hoy te quedas en tu casa mi reina hermosa si tú quieres
+14/4/2026, 7:59 a. m. - Benavides: Ahí hay frijoles
+14/4/2026, 7:59 a. m. - Yazmin: seguro mor yo estoy aquí en la casa lavando le el uniforme mor
+14/4/2026, 7:59 a. m. - Benavides: Si mor
+14/4/2026, 7:59 a. m. - Benavides: Mor cuando usted quiera estar en su casa me dices reina
+14/4/2026, 7:59 a. m. - Benavides: Somos novios
+14/4/2026, 8:00 a. m. - Benavides: Tú tambn necesitas tus espacios
+14/4/2026, 8:00 a. m. - Yazmin: pues Ami me gusta estar pegada ATI como la garrapatica
+14/4/2026, 8:00 a. m. - Yazmin: mor quieres jugo de naranja
+14/4/2026, 8:01 a. m. - Benavides: Mor estoy para Rionegro mi vida
+14/4/2026, 8:01 a. m. - Yazmin: se lo dejo en la nevera mor
+14/4/2026, 8:01 a. m. - Benavides: Bno mor mio Hermosa
+14/4/2026, 8:01 a. m. - Yazmin: para que se lo tome cuando llegue mi vida
+14/4/2026, 8:02 a. m. - Yazmin: le armó cositos
+14/4/2026, 8:02 a. m. - Benavides: Si bb hermosa
+14/4/2026, 8:02 a. m. - Benavides: Carajo
+14/4/2026, 8:02 a. m. - Yazmin: cuántos
+14/4/2026, 8:02 a. m. - Yazmin: mor ya le queda todo limpio
+14/4/2026, 8:02 a. m. - Yazmin: el uniforme también
+14/4/2026, 8:03 a. m. - Yazmin: hoy van a ir a desparacitar y a vacunar a Ainara la de la rabia y ya queda cada año
+14/4/2026, 8:08 a. m. - Benavides: Bno mor juiciosa bb
+14/4/2026, 8:08 a. m. - Benavides: Oistes
+14/4/2026, 8:13 a. m. - Yazmin: si mor
+14/4/2026, 8:14 a. m. - Yazmin: aún no me voy
+14/4/2026, 8:14 a. m. - Yazmin: estoy lavando mi vida
+14/4/2026, 8:14 a. m. - Benavides: A bno reina
+14/4/2026, 8:14 a. m. - Benavides: Hermosa
+14/4/2026, 8:14 a. m. - Benavides: Te amo
+14/4/2026, 8:14 a. m. - Benavides: Como te fue anoche mi reina hermosa
+14/4/2026, 8:14 a. m. - Yazmin: <Multimedia omitido>
+14/4/2026, 8:15 a. m. - Yazmin: me recosté como. alas 3 30 mor
+14/4/2026, 8:15 a. m. - Yazmin: y me levanté a las 5
+14/4/2026, 8:15 a. m. - Yazmin: q llamaron para un parto
+14/4/2026, 8:16 a. m. - Benavides: A estas descansadita reina
+14/4/2026, 8:16 a. m. - Yazmin: un poquito mor
+14/4/2026, 8:16 a. m. - Yazmin: porque cuando llegue estaban comenzando una clavícula y un radio
+14/4/2026, 8:16 a. m. - Yazmin: eso se terminó a las 1150
+14/4/2026, 8:17 a. m. - Yazmin: y de hay pasaron una gastro de un señor de la urgencia que se la arrancó
+14/4/2026, 8:18 a. m. - Yazmin: y hay le hice aseo aseo a los dos quirofanos y nos llegó un parto en expulsivo
+14/4/2026, 8:18 a. m. - Yazmin: Nataly le dió salida a los 6 pacientes que teníamos
+14/4/2026, 8:19 a. m. - Yazmin: y después se livero la carga se hizo material se lleno papelería par hoy se le hizo aseo a recuperación y partos y hay si a dormir un poquito
+14/4/2026, 8:24 a. m. - Benavides: A q bno mi reina hermosa
+14/4/2026, 8:24 a. m. - Benavides: Duerme descansa mi princesa
+14/4/2026, 8:38 a. m. - Yazmin: https://www.facebook.com/share/r/1LGaX39u2W/
+14/4/2026, 8:39 a. m. - Yazmin: no me puedo dormir aun mor
+14/4/2026, 8:53 a. m. - Benavides: Por q mor mio Hermosa
+14/4/2026, 8:54 a. m. - Benavides: Enserio mor mio Hermosa
+14/4/2026, 9:03 a. m. - Yazmin: tengo lavando mor si uniformes mor
+14/4/2026, 9:04 a. m. - Yazmin: por eso no me puedo dormir
+14/4/2026, 9:08 a. m. - Yazmin: https://www.facebook.com/share/r/1EF9tjAVzo/
+14/4/2026, 9:10 a. m. - Benavides: Mmmm
+14/4/2026, 9:14 a. m. - Yazmin: te amo mucho
+14/4/2026, 9:34 a. m. - Benavides: Ponte pilas bb hermosa
+14/4/2026, 9:34 a. m. - Benavides: Carajo
+14/4/2026, 9:43 a. m. - Yazmin: <Multimedia omitido>
+14/4/2026, 9:58 a. m. - Yazmin: <Multimedia omitido>
+14/4/2026, 10:08 a. m. - Benavides: Te amo mi reina hermosa
+14/4/2026, 10:08 a. m. - Benavides: Carajo
+14/4/2026, 10:08 a. m. - Benavides: Yo q haria sin mi bb hermosa
+14/4/2026, 11:18 a. m. - Yazmin: yo más mi vida
+14/4/2026, 11:18 a. m. - Yazmin: hace poco me levanté me quedé dormida
+14/4/2026, 11:18 a. m. - Yazmin: ya saque la ropa de la lavadora ahora sí me voy mor
+14/4/2026, 11:18 a. m. - Yazmin: voy a llavar los pantalones arreglar
+14/4/2026, 11:18 a. m. - Yazmin: y a ver si isa me pinta el pelo
+14/4/2026, 12:12 p. m. - Benavides: Te amo Hermosa
+14/4/2026, 12:50 p. m. - Yazmin: yo más
+14/4/2026, 12:50 p. m. - Yazmin: <Multimedia omitido>
+14/4/2026, 12:51 p. m. - Yazmin: <Multimedia omitido>
+14/4/2026, 12:53 p. m. - Benavides: Juiciosa
+14/4/2026, 1:26 p. m. - Yazmin: te amo mucho
+14/4/2026, 2:24 p. m. - Benavides: Q haces bb
+14/4/2026, 4:30 p. m. - Yazmin: me acabe de despertar mor
+14/4/2026, 4:31 p. m. - Yazmin: <Multimedia omitido>
+14/4/2026, 4:31 p. m. - Yazmin: y tú mor mio
+14/4/2026, 4:31 p. m. - Benavides: 😡😡
+14/4/2026, 4:31 p. m. - Benavides: Esa cara
+14/4/2026, 4:31 p. m. - Benavides: Jajajajaja
+14/4/2026, 4:31 p. m. - Yazmin: la luz que me molesta los ojitos
+14/4/2026, 4:33 p. m. - Yazmin: ya llegó vida mía
+14/4/2026, 4:38 p. m. - Benavides: Ya casi mi hermosa
+14/4/2026, 4:38 p. m. - Yazmin: gracias a Dios mor mio
+14/4/2026, 5:19 p. m. - Benavides: Q haces
+14/4/2026, 5:36 p. m. - Yazmin: voy hacer aseo para ir donde mi abuela
+14/4/2026, 5:40 p. m. - Benavides: Bno mor mio Hermosa
+14/4/2026, 5:42 p. m. - Yazmin: ya llegó mor
+14/4/2026, 6:09 p. m. - Benavides: Si mor mio Hermosa
+14/4/2026, 6:09 p. m. - Benavides: Mor mira en tu cuadro
+14/4/2026, 6:09 p. m. - Benavides: Quien Recibe  en referencia reina
+14/4/2026, 6:22 p. m. - Yazmin: bn mor
+14/4/2026, 6:27 p. m. - Yazmin: Adriana mor
+14/4/2026, 6:36 p. m. - Benavides: Ponte pilas
+14/4/2026, 6:38 p. m. - Yazmin: te amo mucho mi vida
+14/4/2026, 6:38 p. m. - Yazmin: vas a ir al gym
+14/4/2026, 6:38 p. m. - Yazmin: yo voy ahora alas 8 si dios quiere
+14/4/2026, 6:40 p. m. - Benavides: Si bb hermosa
+14/4/2026, 6:40 p. m. - Benavides: Ya estoy disponible
+14/4/2026, 6:55 p. m. - Yazmin: que pereza mor mío bello
+14/4/2026, 7:12 p. m. - Benavides: Si mor mio Hermosa
+`;
+function dibujarChat(texto, idChat, idTitulo){
+  const chatDiv = document.getElementById(idChat); chatDiv.innerHTML="";
+  let fechaActual="", primerAutor="";
+  texto = texto.replace(/\u202F/g," ").replace(/\u00A0/g," ");
+  texto.split(/\r?\n/).forEach(linea=>{
+    if(!linea.trim()) return;
+    let m = linea.match(/^(\d{1,2}\/\d{1,2}\/\d{2,4}),\s+(\d{1,2}:\d{2}(?::\d{2})?\s*[aApP]\.?\s*[mM]\.?)\s*-\s*(.*)$/);
+    if(m){
+      let fecha=m[1], hora=m[2], resto=m[3];
+      if(!resto.includes(":")){ let d=document.createElement('div'); d.className='msg sistema'; d.textContent=resto; chatDiv.appendChild(d); return; }
+      let autor=resto.split(":")[0].trim();
+      let mensaje=resto.substring(resto.indexOf(":")+1).trim();
+      if(!primerAutor){ primerAutor=autor; document.getElementById(idTitulo).innerHTML=autor+"<span>en línea<\/span>"; }
+      if(fecha!==fechaActual){ fechaActual=fecha; let f=document.createElement('div'); f.className='fecha'; f.textContent=fecha; chatDiv.appendChild(f); }
+      let div=document.createElement('div'); div.className='msg '+(autor===primerAutor?'yo':'otro');
+      if(mensaje==="<Multimedia omitido>") mensaje="📎 [Archivo multimedia]";
+      div.innerHTML=`<span class="autor">${autor}<\/span>${mensaje.replace(/</g,"&lt;")}<span class="hora">${hora}<\/span>`;
+      chatDiv.appendChild(div);
+    } else {
+      let ultimo=chatDiv.querySelector('.msg:last-child');
+      if(ultimo) ultimo.innerHTML=ultimo.innerHTML.replace(/<span class="hora">.*<\/span>/,'')+"<br>"+linea+`<span class="hora"><\/span>`;
+    }
+  });
+}
+dibujarChat(textoChatUno,'chat1','titulo1');
+dibujarChat(textoChatDos,'chat2','titulo2');
+</script>
+</body>
+</html>
